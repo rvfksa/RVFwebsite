@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riyadh Velvet Factory — Since 1983</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Riyadh Velvet Factory is the largest carpet factory in Saudi Arabia. Founded in 1983 in Riyadh's Second Industrial City. Prayer rugs, light carpet, upholstery and polypropylene threads.">
+<meta name="theme-color" content="#0d0a09">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1602795493253-c1da1fed546a?auto=format&fit=max&w=2400&q=82" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d0a09;--ink:#17110f;--bone:#ece4d6;--bone2:#e3d9c7;--ox:#5e1019;--ox2:#460b12;--brass:#b39566;
+  --mute:#a39a8f;--mute-d:#5e554c;--line:rgba(236,228,214,.16);--line-d:rgba(23,17,15,.16);
+  --serif:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ruqaa:"Aref Ruqaa","Traditional Arabic",serif;
+  --ease:cubic-bezier(.22,.8,.2,1);--pad:clamp(20px,4.2vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--bone);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--brass);outline-offset:4px}
+::selection{background:var(--ox);color:var(--bone)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h2{margin:0;font:400 clamp(40px,5.4vw,88px)/1.02 var(--serif);letter-spacing:-.012em}
+.bone{background:var(--bone);color:var(--ink)}
+.bone .eyebrow{color:var(--ox)}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;background:url(assets/img/grain.png);opacity:.055;mix-blend-mode:overlay}
+@view-transition{navigation:auto}
+
+/* ---------- header & menu ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;padding:22px var(--pad);mix-blend-mode:difference;color:#fff}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{width:62px;height:auto}
+.brand span{font:500 12px/1 var(--sans);letter-spacing:.34em}
+.nav .right{display:flex;align-items:center;gap:30px;margin-left:auto}
+.nav .ar{font:400 17px/1 var(--ruqaa);text-decoration:none}
+.menubtn{display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 0;font-size:13px;letter-spacing:.06em}
+.menubtn i{position:relative;width:26px;height:9px}
+.menubtn i::before,.menubtn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+.menubtn i::before{top:0}.menubtn i::after{top:8px}
+.menubtn[aria-expanded="true"] i::before{top:4px;transform:rotate(45deg)}
+.menubtn[aria-expanded="true"] i::after{top:4px;transform:rotate(-45deg)}
+@media (max-width:640px){.brand span{display:none}}
+.menu{position:fixed;inset:0;z-index:25;background:var(--ox2);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--pad);padding:clamp(100px,14vh,140px) var(--pad) 32px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease),visibility 0s .8s}
+.menu.open{visibility:visible;clip-path:inset(0);transition:clip-path .8s var(--ease),visibility 0s}
+.menu ol{list-style:none;margin:0;padding:0;align-self:center}
+.menu li{overflow:hidden}
+.menu ol a{display:flex;align-items:baseline;gap:18px;text-decoration:none;font:400 clamp(34px,5vw,76px)/1.14 var(--serif);color:rgba(236,228,214,.5);transform:translateY(105%);transition:transform .8s var(--ease),color .3s}
+.menu.open ol a{transform:none}
+.menu ol li:nth-child(2) a{transition-delay:.04s}.menu ol li:nth-child(3) a{transition-delay:.08s}.menu ol li:nth-child(4) a{transition-delay:.12s}.menu ol li:nth-child(5) a{transition-delay:.16s}.menu ol li:nth-child(6) a{transition-delay:.2s}.menu ol li:nth-child(7) a{transition-delay:.24s}
+.menu ol a:hover,.menu ol a:focus-visible{color:var(--bone)}
+.menu small{font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--brass)}
+.menuimg{margin:0;align-self:center;aspect-ratio:4/5;max-height:68vh;overflow:hidden;border-radius:2px;opacity:0;transform:scale(1.04);transition:opacity .8s .2s var(--ease),transform 1.2s .2s var(--ease)}
+.menu.open .menuimg{opacity:1;transform:none}
+.menuimg img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.menufoot{grid-column:1/-1;align-self:end;margin:0;font-size:13px;color:rgba(236,228,214,.7)}
+.menufoot a{text-decoration:none}
+@media (max-width:760px){.menu{grid-template-columns:1fr}.menuimg{display:none}}
+
+/* ---------- 1. cinematic intro ---------- */
+.intro{position:relative;height:560vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0}
+.rug img,.film video,.machine video{width:100%;height:100%;object-fit:cover;will-change:transform}
+.rug img{transform-origin:50% 34%}
+.film,.machine{opacity:0}
+.film{clip-path:circle(0% at 50% 34%)}
+.shade{background:#000;opacity:0;pointer-events:none}
+.vignette{background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.title{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(44px,9vh,96px);pointer-events:none;background:linear-gradient(transparent 38%,rgba(0,0,0,.82))}
+.title .arname{font:400 clamp(26px,3vw,44px)/1 var(--ruqaa);color:var(--brass);margin-bottom:18px}
+.title h1{margin:0;font:400 clamp(46px,9.2vw,156px)/.92 var(--serif);letter-spacing:-.02em}
+.title h1 em{font-style:italic}
+.title .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:30px;flex-wrap:wrap}
+.title p{margin:0;max-width:40ch;color:#ddd5c8}
+.cue{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--bone),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.cap{position:absolute;left:var(--pad);bottom:clamp(48px,10vh,110px);max-width:min(740px,88vw);opacity:0;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.cap strong{display:block;font:400 clamp(34px,5.2vw,84px)/1.02 var(--serif)}
+.cap p{margin:18px 0 0;max-width:44ch;color:#e8e0d4}
+.bar{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;height:1px;background:var(--line)}
+.bar b{display:block;height:100%;background:var(--bone);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- 2. at a glance (spec ledger) ---------- */
+.glance{padding:clamp(110px,16vh,180px) var(--pad) clamp(80px,12vh,140px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(40px,7vw,120px)}
+.glance p.lead{margin:26px 0 0;max-width:40ch;color:var(--mute);font-size:17px}
+.ledger{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.ledger div{padding:26px 22px 28px 0;border-bottom:1px solid var(--line)}
+.ledger div:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+.ledger dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.ledger dd{margin:10px 0 0;font:400 clamp(28px,3vw,48px)/1.05 var(--serif)}
+.ledger dd small{display:block;margin-top:8px;font:400 14px/1.5 var(--sans);color:var(--mute)}
+@media (max-width:900px){.glance{grid-template-columns:1fr}}
+@media (max-width:520px){.ledger{grid-template-columns:1fr}.ledger div:nth-child(even){padding-left:0;border-left:0}}
+
+/* ---------- 3. the key (story) ---------- */
+.keyscene{position:relative;height:260vh}
+.kstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.keyhole{position:absolute;left:50%;top:50%;width:46px;height:96px;margin:-23px 0 0 -23px}
+.keyhole::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:#000;box-shadow:0 0 0 1px var(--brass)}
+.keyhole::after{content:"";position:absolute;left:11px;top:34px;width:24px;height:62px;background:#000;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
+.thekey{position:absolute;left:50%;top:50%;width:min(520px,62vw);margin-top:calc(min(520px,62vw) * -.207);transform-origin:96% 50%;will-change:transform}
+.door{position:absolute;inset:0;background:var(--ox);clip-path:circle(0% at 50% 50%);display:grid;place-items:center;padding:var(--pad);text-align:center}
+.door .in{max-width:900px}
+.door .ar{display:block;font:400 clamp(56px,9vw,150px)/1.3 var(--ruqaa);color:var(--bone)}
+.door blockquote{margin:6px 0 0;font:400 italic clamp(30px,4vw,64px)/1.08 var(--serif)}
+.door p{margin:26px auto 0;max-width:50ch;color:#e6d6cf;font-size:17px}
+.door .sig{margin-top:22px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.kcap{position:absolute;left:var(--pad);bottom:clamp(40px,8vh,80px);max-width:30ch;color:var(--mute);font-size:15px}
+
+/* ---------- 4. journey ---------- */
+.journey{position:relative;height:320vh}
+.jstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px)}
+.jhead{padding:0 var(--pad)}
+.track{display:flex;gap:clamp(20px,3vw,44px);padding:0 var(--pad);will-change:transform;width:max-content}
+.jcard{flex:0 0 clamp(270px,30vw,440px)}
+.jcard .slot,.jcard figure{margin:0;aspect-ratio:4/3;border-radius:2px;overflow:hidden}
+.jcard .slot{display:grid;place-items:center;border:1px dashed rgba(236,228,214,.3);color:var(--mute);font-size:13px;background:#14100e}
+.jcard figure img{width:100%;height:100%;object-fit:cover}
+.jcard b{display:block;margin-top:24px;font:400 clamp(44px,5vw,80px)/1 var(--serif)}
+.jcard h3{margin:10px 0 0;font:500 18px/1.3 var(--sans)}
+.jcard p{margin:8px 0 0;color:var(--mute);max-width:36ch}
+.jbar{margin:0 var(--pad);height:1px;background:var(--line)}
+.jbar b{display:block;height:100%;background:var(--brass);transform-origin:left;transform:scaleX(0)}
+@media (max-width:760px){.journey{height:auto}.jstage{position:static;height:auto;padding:80px 0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}.jcard{flex-basis:78vw;scroll-snap-align:start}.jbar{display:none}}
+
+/* ---------- 5. under one roof (process) ---------- */
+.process{padding:clamp(110px,15vh,170px) var(--pad)}
+.prow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(48px,8vh,88px)}
+.prow p{margin:0;max-width:42ch;color:var(--mute-d)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;flex-direction:column}
+.steps figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#d6ccba}
+.steps img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.steps li:hover img{transform:scale(1.04)}
+.steps .n{margin-top:22px;font-size:12px;letter-spacing:.24em;color:var(--ox)}
+.steps h3{margin:8px 0 0;font:400 clamp(28px,2.6vw,40px)/1.1 var(--serif)}
+.steps p{margin:12px 0 0;color:var(--mute-d);max-width:34ch}
+.steps .fact{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-d);font-size:13px;color:var(--ink)}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.steps figure{aspect-ratio:4/3}}
+
+/* ---------- 6. people ---------- */
+.people{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center;padding:0 var(--pad) clamp(110px,15vh,170px)}
+.people figure{margin:0;border-radius:2px;overflow:hidden;aspect-ratio:16/10}
+.people img{width:100%;height:100%;object-fit:cover}
+.people p{margin:24px 0 0;color:var(--mute-d);max-width:44ch;font-size:17px}
+.people .pull{margin-top:30px;padding-left:20px;border-left:1px solid var(--ox);font:400 italic 22px/1.4 var(--serif)}
+@media (max-width:860px){.people{grid-template-columns:1fr}}
+
+/* ---------- 7. products ---------- */
+.products{padding:clamp(110px,15vh,170px) 0 clamp(80px,10vh,120px);overflow:hidden}
+.products .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:0 var(--pad);margin-bottom:clamp(40px,6vh,72px)}
+.products .head p{margin:0;max-width:40ch;color:var(--mute)}
+.fan{display:flex;justify-content:center;gap:clamp(12px,1.6vw,24px);padding:44px var(--pad) 24px}
+.card{position:relative;flex:0 0 clamp(220px,21vw,310px);aspect-ratio:3/4.3;border:0;padding:0;background:#16110f;border-radius:2px;overflow:hidden;text-align:left;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.card:nth-child(1){--r:-6deg;--y:44px}.card:nth-child(2){--r:-2deg;--y:8px}.card:nth-child(3){--r:2deg;--y:8px}.card:nth-child(4){--r:6deg;--y:44px}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(13,10,9,.9))}
+.card .meta{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
+.card .meta b{display:block;font:400 clamp(24px,2.1vw,32px)/1.05 var(--serif)}
+.card .meta span{display:block;margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.card:hover,.card:focus-visible{--r:0deg;--y:-14px;box-shadow:0 40px 90px rgba(0,0,0,.6);z-index:2}
+.card:hover img{transform:scale(1.04)}
+@media (max-width:860px){.fan{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:8px;scrollbar-width:none}.card{--r:0deg!important;--y:0px!important;flex-basis:72vw;scroll-snap-align:center}}
+.specs{width:calc(100% - 2 * var(--pad));margin:clamp(70px,10vh,110px) var(--pad) 0;border-collapse:collapse;font-size:15px}
+.specwrap{overflow-x:auto}
+.specs caption{text-align:left;font:400 clamp(26px,2.6vw,38px)/1.1 var(--serif);padding-bottom:22px}
+.specs th,.specs td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.specs thead th{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.specs tbody th{font:400 20px/1.2 var(--serif);white-space:nowrap}
+.specs td{color:#d6cdc0;min-width:160px}
+@media (max-width:640px){.specs thead{display:none}.specs,.specs tbody,.specs tr,.specs th,.specs td{display:block;width:100%}.specs tr{padding:18px 0;border-bottom:1px solid var(--line)}.specs th,.specs td{border:0;padding:4px 0;min-width:0}.specs td::before{content:attr(data-label);display:inline-block;width:92px;color:var(--mute);font-size:13px}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin-top:clamp(70px,10vh,110px);padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:44px;animation:mq 40s linear infinite;padding-right:44px}
+.marquee span{display:inline-flex;align-items:center;gap:44px;font:italic 400 clamp(22px,2.6vw,38px)/1 var(--serif)}
+.marquee span.a{font:400 clamp(24px,2.8vw,40px)/1 var(--ruqaa);font-style:normal;color:var(--brass)}
+.marquee span::after{content:"";width:7px;height:7px;background:var(--brass);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- 8. who we make for ---------- */
+.uses{background:var(--ox);padding:clamp(110px,15vh,170px) var(--pad)}
+.uses .eyebrow{color:var(--brass)}
+.ugrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,8vh,80px);border-top:1px solid rgba(236,228,214,.22)}
+.ugrid div{padding:30px 26px 10px 0}
+.ugrid div+div{padding-left:26px;border-left:1px solid rgba(236,228,214,.22)}
+.ugrid b{display:block;font:400 clamp(24px,2.2vw,34px)/1.1 var(--serif)}
+.ugrid p{margin:12px 0 0;color:#e2cfc8;font-size:15px}
+.ugrid a{display:inline-block;margin-top:14px;font-size:13px;letter-spacing:.06em;text-underline-offset:4px}
+@media (max-width:900px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ugrid div:nth-child(3){padding-left:0;border-left:0}.ugrid div:nth-child(n+3){border-top:1px solid rgba(236,228,214,.22)}}
+@media (max-width:520px){.ugrid{grid-template-columns:1fr}.ugrid div,.ugrid div+div{padding-left:0;border-left:0;border-top:1px solid rgba(236,228,214,.22)}}
+
+/* ---------- 9. questions ---------- */
+.faq{padding:clamp(110px,15vh,170px) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(40px,7vw,120px)}
+.faq details{border-bottom:1px solid var(--line-d)}
+.faq details:first-of-type{border-top:1px solid var(--line-d)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;font:400 clamp(20px,1.9vw,26px)/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:0 0 14px;height:14px;margin-top:8px;background:linear-gradient(currentColor,currentColor) center/14px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 14px no-repeat;transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 0 26px;max-width:58ch;color:var(--mute-d)}
+@media (max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* ---------- 10. visit ---------- */
+.visit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);padding:clamp(110px,15vh,170px) var(--pad)}
+.visit .lead{margin:24px 0 0;color:var(--mute);max-width:42ch}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.paths a{display:flex;flex-direction:column;gap:6px;padding:22px 20px;border:1px solid var(--line);border-radius:2px;text-decoration:none;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s}
+.paths a:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.paths b{font:400 22px/1.15 var(--serif)}
+.paths span{font-size:13px;color:var(--mute);transition:color .4s}
+.paths a:hover span{color:var(--mute-d)}
+.visit dl{margin:0;display:grid;gap:24px;align-content:start}
+.visit dt{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.visit dd{margin:6px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;margin-top:28px;padding:16px 26px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.04em;transition:background .4s var(--ease),color .4s var(--ease)}
+.btn:hover{background:var(--bone);color:var(--ink)}
+@media (max-width:900px){.visit{grid-template-columns:1fr}.paths{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:56px var(--pad) 28px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;font-size:14px}
+footer .fname{font:400 34px/1.1 var(--ruqaa);color:var(--brass)}
+footer h4{margin:0 0 12px;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+@media (max-width:860px){footer{grid-template-columns:1fr 1fr}footer>div:first-child{grid-column:1/-1}}
+
+/* ---------- product view ---------- */
+.view{position:fixed;inset:0;z-index:50;background:#080605;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);visibility:hidden;clip-path:inset(50% 50% 50% 50%);transition:clip-path .9s var(--ease),visibility 0s .9s}
+.view.open{visibility:visible;clip-path:inset(0);transition:clip-path .9s var(--ease),visibility 0s}
+.photo{position:relative;overflow:hidden;background:#110d0b}
+.photo img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:90%;max-height:88%;opacity:0;transform:scale(.98);transition:opacity .7s var(--ease),transform 1s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.photo img.on{opacity:1;transform:none}
+.view aside{display:flex;flex-direction:column;padding:clamp(88px,12vh,128px) clamp(24px,4vw,64px) clamp(28px,5vh,48px);overflow-y:auto}
+.view h3{margin:0;font:400 clamp(44px,5vw,84px)/.98 var(--serif);opacity:0;transform:translateY(28px);transition:opacity .8s .35s var(--ease),transform .8s .35s var(--ease)}
+.view .txt{opacity:0;transition:opacity .8s .5s var(--ease)}
+.view.open h3{opacity:1;transform:none}.view.open .txt{opacity:1}
+.view .txt>p{margin:20px 0 0;max-width:42ch;color:#d6cdc0}
+.view dl{margin:26px 0 0;display:grid;border-top:1px solid var(--line)}
+.view dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.view dt{color:var(--mute);letter-spacing:.08em}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:30px}
+.thumbs button{padding:0;border:1px solid transparent;border-radius:2px;overflow:hidden;aspect-ratio:1;background:#111;opacity:.5;transition:opacity .4s,border-color .4s}
+.thumbs button[aria-pressed="true"],.thumbs button:hover{opacity:1;border-color:var(--brass)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.view .btn{align-self:flex-start}
+.close{position:absolute;top:20px;right:var(--pad);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.count{position:absolute;left:24px;bottom:22px;font-size:12px;letter-spacing:.2em;color:#cfc6b9}
+.note{font-size:12px;color:#857b70;margin-top:14px}
+@media (max-width:860px){.view{grid-template-columns:1fr;grid-template-rows:48svh auto}.view aside{padding-top:26px}}
+.cursor{position:fixed;left:0;top:0;z-index:45;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;transform:scale(0);transition:transform .35s var(--ease)}
+.cursor.on{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){.fan .card{cursor:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .intro{height:100vh}.rug{opacity:0}.machine{opacity:1}.shade{opacity:.5}
+  .keyscene{height:auto}.kstage{position:relative;height:auto;min-height:100vh}.thekey,.keyhole,.kcap{display:none}.door{position:relative;clip-path:none;min-height:100vh}
+  .journey{height:auto}.jstage{position:static;height:auto;padding:80px 0}.track{width:auto;overflow-x:auto}
+  .marquee div,.cue i{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Riyadh Velvet Factory, back to top"><img src="assets/img/key.png" alt="" width="62" height="26"><span>RVF</span></a>
+  <div class="right">
+    <a class="ar" href="../home-ar/" lang="ar">العربية</a>
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
+  <ol>
+    <li><a href="#glance" data-img="assets/img/floor-poster.webp"><small>01</small>At a glance</a></li>
+    <li><a href="#story" data-img="assets/img/prayer-1.webp"><small>02</small>Our story</a></li>
+    <li><a href="#journey" data-img="assets/img/machine-poster.webp"><small>03</small>Our journey</a></li>
+    <li><a href="#factory" data-img="assets/img/weaving.webp"><small>04</small>Under one roof</a></li>
+    <li><a href="#people" data-img="assets/img/people.webp"><small>05</small>Our people</a></li>
+    <li><a href="#products" data-img="assets/img/upholstery-1.webp"><small>06</small>What we make</a></li>
+    <li><a href="#visit" data-img="assets/img/carpet-1.webp"><small>07</small>Visit &amp; contact</a></li>
+  </ol>
+  <figure class="menuimg" aria-hidden="true"><img id="menuimg" src="assets/img/floor-poster.webp" alt=""></figure>
+  <p class="menufoot">Exit 15, New Al Kharj Road, Second Industrial City, Riyadh &nbsp;&nbsp; <a href="tel:+966112919191" dir="ltr">+966 11 291 9191</a> &nbsp;&nbsp; <a href="mailto:info@rvf.sa">info@rvf.sa</a></p>
+</nav>
+<div class="cursor" id="cursor" aria-hidden="true">View</div>
+
+<main id="top">
+
+  <!-- 1. Film: carpet → into the factory → to a machine -->
+  <section class="intro" id="intro" aria-label="Introduction">
+    <div class="stage">
+      <div class="layer rug"><img id="rug" src="https://images.unsplash.com/photo-1602795493253-c1da1fed546a?auto=format&fit=max&w=2400&q=82" onerror="this.onerror=null;this.src='assets/img/floor-poster.webp'" alt="A dark, richly patterned carpet lit by a soft beam of light" width="2400" height="3600" fetchpriority="high"></div>
+      <div class="layer film" id="film"><video id="v1" muted loop playsinline preload="none" poster="assets/img/floor-poster.webp" aria-hidden="true"><source data-src="assets/video/floor.mp4" type="video/mp4"></video></div>
+      <div class="layer machine" id="machine"><video id="v2" muted loop playsinline preload="none" poster="assets/img/machine-poster.webp" aria-hidden="true"><source data-src="assets/video/machine.mp4" type="video/mp4"></video></div>
+      <div class="layer shade" id="shade"></div>
+      <div class="layer vignette"></div>
+      <div class="layer title" id="title">
+        <span class="arname" lang="ar" dir="rtl">مصنع الرياض المخملي</span>
+        <h1>Riyadh<br><em>Velvet</em> Factory</h1>
+        <div class="row">
+          <p>The largest carpet factory in Saudi Arabia. Weaving in Riyadh’s Second Industrial City since 1983.</p>
+          <span class="cue"><i></i>Scroll to enter</span>
+        </div>
+      </div>
+      <div class="cap" data-in=".24" data-out=".42"><span class="eyebrow">Second Industrial City, Riyadh</span><strong>Step inside the factory.</strong></div>
+      <div class="cap" data-in=".42" data-out=".58"><span class="eyebrow">1983 · 1406 H</span><strong>It began with eight machines.</strong></div>
+      <div class="cap" data-in=".62" data-out=".8"><span class="eyebrow">Today</span><strong>One hundred machines, one roof.</strong><p>We spin our threads, weave and finish every piece here in Riyadh.</p></div>
+      <div class="cap" data-in=".84" data-out="1.2"><span class="eyebrow">Keep scrolling</span><strong>RVF, in brief.</strong></div>
+      <div class="bar" aria-hidden="true"><b id="bar"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. At a glance -->
+  <section class="glance" id="glance" aria-labelledby="glance-h">
+    <div>
+      <span class="eyebrow">At a glance</span>
+      <h2 id="glance-h">A family factory at national scale.</h2>
+      <p class="lead">Everything you need to know about Riyadh Velvet Factory, on one page.</p>
+    </div>
+    <dl class="ledger">
+      <div><dt>Founded</dt><dd><span data-count="1983" data-plain="1">1983</span><small>1406 H, with eight machines</small></dd></div>
+      <div><dt>Location</dt><dd>Riyadh<small>Second Industrial City, Exit 15, New Al Kharj Road</small></dd></div>
+      <div><dt>Machines</dt><dd><span data-count="100">100</span><small>Manufacturing machines in operation</small></dd></div>
+      <div><dt>People</dt><dd><span data-count="500" data-suffix="+">500+</span><small>Including 100 Saudi women on our lines</small></dd></div>
+      <div><dt>Standing</dt><dd>No. 1<small>Largest carpet factory in Saudi Arabia, third largest in the Middle East</small></dd></div>
+      <div><dt>We make</dt><dd>4 lines<small>Prayer rugs, light carpet, upholstery, polypropylene threads</small></dd></div>
+    </dl>
+  </section>
+
+  <!-- 3. The key: our story -->
+  <section class="keyscene" id="story" aria-labelledby="story-h">
+    <div class="kstage">
+      <div class="keyhole" id="keyhole" aria-hidden="true"></div>
+      <img class="thekey" id="thekey" src="assets/img/key.png" alt="" width="596" height="247" aria-hidden="true">
+      <p class="kcap" id="kcap">Why is a key our logo?</p>
+      <div class="door" id="door">
+        <div class="in">
+          <span class="eyebrow" id="story-h" style="justify-content:center">Our story</span>
+          <span class="ar" lang="ar" dir="rtl">الصلاة مفتاح الجنة</span>
+          <blockquote>“Prayer is a key to heaven.”</blockquote>
+          <p>Our father always said it, and it is where Riyadh Velvet Factory began: in 1983, with eight machines making prayer rugs. The key from his words became our logo, and it still opens every door we build.</p>
+          <div class="sig">The founding family, Riyadh</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Journey -->
+  <section class="journey" id="journey" aria-labelledby="journey-h">
+    <div class="jstage">
+      <div class="jhead"><span class="eyebrow">Our journey</span><h2 id="journey-h">Four decades on one site.</h2></div>
+      <div class="track" id="track">
+        <article class="jcard"><div class="slot" data-picture-slot>Add a photo from 1983</div><b>1983</b><h3>Eight machines and a saying</h3><p>Riyadh Velvet Factory opens in 1406 H with eight machines, making prayer rugs.</p></article>
+        <article class="jcard"><div class="slot" data-picture-slot>Add a photo</div><b>[Year]</b><h3>[Milestone]</h3><p>[A turning point, for example the first light carpet line or a new hall.]</p></article>
+        <article class="jcard"><div class="slot" data-picture-slot>Add a photo</div><b>[Year]</b><h3>[Milestone]</h3><p>[For example, when RVF began spinning its own polypropylene threads.]</p></article>
+        <article class="jcard"><figure><img src="assets/img/floor-poster.webp" alt="The RVF factory floor today" loading="lazy"></figure><b>Today</b><h3>The largest in Saudi Arabia</h3><p>100 machines and more than 500 people. The third largest carpet factory in the Middle East.</p></article>
+      </div>
+      <div class="jbar" aria-hidden="true"><b id="jbar"></b></div>
+    </div>
+  </section>
+
+  <!-- 5. Under one roof + 6. People -->
+  <div class="bone">
+    <section class="process" id="factory" aria-labelledby="factory-h">
+      <div class="prow">
+        <div><span class="eyebrow">Under one roof</span><h2 id="factory-h">From thread to finished carpet.</h2></div>
+        <p>Every stage happens on our own site in Riyadh. That is how we keep colour, quality and delivery in our own hands.</p>
+      </div>
+      <ol class="steps">
+        <li><figure><img src="assets/img/threads-1.webp" alt="Cones of coloured polypropylene thread" loading="lazy"></figure><span class="n">01</span><h3>Spinning</h3><p>We spin our own polypropylene threads, in the colours each design needs.</p><span class="fact">Threads are also supplied as a product</span></li>
+        <li><figure><img src="assets/img/weaving.webp" alt="A worker at a weaving machine" loading="lazy"></figure><span class="n">02</span><h3>Weaving</h3><p>Prayer rugs, light carpet and upholstery fabric are woven on our machines.</p><span class="fact">Weaving widths up to 2 m</span></li>
+        <li><figure><img src="assets/img/floor-poster.webp" alt="The factory floor in Riyadh" loading="lazy"></figure><span class="n">03</span><h3>Finishing</h3><p>Every piece is finished and checked on the same factory floor before it leaves.</p><span class="fact">Carpet and upholstery leave as rolls</span></li>
+      </ol>
+    </section>
+    <section class="people" id="people" aria-labelledby="people-h">
+      <figure><img src="assets/img/people.webp" alt="RVF employees working on a production line" loading="lazy"></figure>
+      <div>
+        <span class="eyebrow">Our people</span>
+        <h2 id="people-h">Home for more than 500 people.</h2>
+        <p>Among them are 100 Saudi women working on our production lines.</p>
+        <p class="pull">[A short quote from a long-serving employee, with their name and years at RVF.]</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 7. What we make -->
+  <section class="products" id="products" aria-labelledby="products-h">
+    <div class="head">
+      <div><span class="eyebrow">What we make</span><h2 id="products-h">Four lines, one factory.</h2></div>
+      <p>Tap a product for more photos and its details.</p>
+    </div>
+    <div class="fan" id="fan"></div>
+    <div class="specwrap">
+      <table class="specs">
+        <caption>Product details</caption>
+        <thead><tr><th scope="col">Product</th><th scope="col">Format</th><th scope="col">Widths</th><th scope="col">Used for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Prayer rugs</th><td data-label="Format">Single rugs</td><td data-label="Widths">Standard prayer-rug sizes</td><td data-label="Used for">Homes, gifts and prayer spaces</td></tr>
+          <tr><th scope="row">Light carpet</th><td data-label="Format">Rolls</td><td data-label="Widths">1.4 m and 2 m</td><td data-label="Used for">Homes and majlis floors</td></tr>
+          <tr><th scope="row">Upholstery</th><td data-label="Format">Rolls</td><td data-label="Widths">1.4 m and 2 m</td><td data-label="Used for">Majlis seating, cushions, furniture</td></tr>
+          <tr><th scope="row">Polypropylene threads</th><td data-label="Format">Cones</td><td data-label="Widths">—</td><td data-label="Used for">Weaving and textile production</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="marquee" aria-hidden="true"><div><span>Prayer rugs</span><span class="a">سجاد الصلاة</span><span>Light carpet</span><span class="a">السجاد الخفيف</span><span>Upholstery</span><span class="a">الأقمشة</span><span>Polypropylene threads</span><span class="a">خيوط البولي بروبلين</span><span>Prayer rugs</span><span class="a">سجاد الصلاة</span><span>Light carpet</span><span class="a">السجاد الخفيف</span><span>Upholstery</span><span class="a">الأقمشة</span><span>Polypropylene threads</span><span class="a">خيوط البولي بروبلين</span></div></div>
+  </section>
+
+  <!-- 8. Who we make for -->
+  <section class="uses" aria-labelledby="uses-h">
+    <span class="eyebrow">Who we work with</span>
+    <h2 id="uses-h">Made in Riyadh, for every kind of room.</h2>
+    <div class="ugrid">
+      <div><b>Homes &amp; majlis</b><p>Light carpet and upholstery fabric for living rooms and majlis seating.</p></div>
+      <div><b>Prayer</b><p>Prayer rugs, the product our factory was founded on.</p></div>
+      <div><b>Distributors</b><p>Rolls and rugs for wholesalers and retailers.</p><a href="mailto:info@rvf.sa?subject=Distribution%20enquiry">Become a partner</a></div>
+      <div><b>Textile makers</b><p>Polypropylene threads for other weaving and textile producers.</p><a href="mailto:info@rvf.sa?subject=Thread%20enquiry">Ask about threads</a></div>
+    </div>
+  </section>
+
+  <!-- 9. Questions -->
+  <div class="bone">
+    <section class="faq" aria-labelledby="faq-h">
+      <div><span class="eyebrow">Questions</span><h2 id="faq-h">Good to know.</h2></div>
+      <div>
+        <details><summary>Where is the factory?</summary><p>Exit 15, New Al Kharj Road, in Riyadh’s Second Industrial City.</p></details>
+        <details><summary>Can we visit the factory?</summary><p>Email info@rvf.sa with the date you would like and the number of visitors, and we will reply about arranging a visit.</p></details>
+        <details><summary>What are your working hours?</summary><p>Saturday to Thursday, from 6 am to 6 pm.</p></details>
+        <details><summary>Do you work with distributors and businesses?</summary><p>Yes. Choose “Partners &amp; distributors” below or email info@rvf.sa and the right team will reply.</p></details>
+        <details><summary>How do I apply for a job at RVF?</summary><p>Send your CV to info@rvf.sa with the subject “Careers” and the role you are interested in.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- 10. Visit -->
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div>
+      <span class="eyebrow">Visit &amp; contact</span>
+      <h2 id="visit-h">Come and see how it is made.</h2>
+      <p class="lead">Tell us what brings you to RVF and we will put you in touch with the right person.</p>
+      <div class="paths">
+        <a href="mailto:info@rvf.sa?subject=Factory%20visit"><b>Visit the factory</b><span>Book a tour of the lines</span></a>
+        <a href="mailto:info@rvf.sa?subject=Partnership%20enquiry"><b>Partners &amp; distributors</b><span>Work with RVF</span></a>
+        <a href="mailto:info@rvf.sa?subject=Careers"><b>Careers</b><span>Join 500+ people</span></a>
+      </div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Riyadh+Velvet+Factory+Second+Industrial+City">Open in Google Maps</a>
+    </div>
+    <dl>
+      <div><dt>Address</dt><dd>Exit 15, New Al Kharj Road, Second Industrial City, Riyadh</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+966112919191" dir="ltr">+966 11 291 9191</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@rvf.sa">info@rvf.sa</a></dd></div>
+      <div><dt>Working hours</dt><dd>Saturday to Thursday, 6 am to 6 pm</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div><div class="fname" lang="ar" dir="rtl">مصنع الرياض المخملي</div><p style="color:var(--mute);margin:10px 0 0">Riyadh Velvet Factory. Weaving in Riyadh since 1983.</p></div>
+  <div><h4>The factory</h4><ul><li><a href="#story">Our story</a></li><li><a href="#journey">Our journey</a></li><li><a href="#factory">Under one roof</a></li><li><a href="#people">Our people</a></li></ul></div>
+  <div><h4>Products</h4><ul><li><a href="#products">Prayer rugs</a></li><li><a href="#products">Light carpet</a></li><li><a href="#products">Upholstery</a></li><li><a href="#products">Threads</a></li></ul></div>
+  <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/rvfksa/">Instagram</a></li><li><a href="https://twitter.com/rvfksa">X (Twitter)</a></li><li><a href="../home-ar/" lang="ar">العربية</a></li></ul></div>
+  <div class="legal"><span>© Riyadh Velvet Factory</span><span>Design demo. Opening photo by <a href="https://unsplash.com/photos/a1b5GcNrRLE">MeSSrro</a> on Unsplash. Product photos are placeholders.</span></div>
+</footer>
+
+<!-- Product view -->
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="view-h" aria-hidden="true">
+  <button class="close" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="photo" id="photo"><span class="count" id="count"></span></div>
+  <aside>
+    <h3 id="view-h"></h3>
+    <div class="txt"><p id="d1"></p><dl id="spec"></dl></div>
+    <div class="thumbs" id="thumbs"></div>
+    <a class="btn" href="#visit" id="tovisit">Contact the factory</a>
+    <p class="note">Placeholder photos. They will be replaced with new product photography.</p>
+  </aside>
+</div>
+
+<script>
+(() => {
+  /* Products: photos live in assets/img as <id>-1.webp … <id>-4.webp */
+  const P = [
+    {id:'prayer', name:'Prayer rugs', tag:'Where it all began', d:'Prayer rugs are where our story started in 1983, and they are still at the heart of the factory.',
+     s:[['Format','Single rugs'],['Sizes','Standard prayer-rug sizes'],['Made','Woven and finished in Riyadh']]},
+    {id:'carpet', name:'Light carpet', tag:'Soft and colourful', d:'Soft, light carpet in rich colours, woven on our own machines.',
+     s:[['Format','Rolls'],['Widths','1.4 m and 2 m'],['Made','Woven and finished in Riyadh']]},
+    {id:'upholstery', name:'Upholstery', tag:'For every room', d:'Patterned upholstery fabric for majlis seating, cushions and furniture.',
+     s:[['Format','Rolls'],['Widths','1.4 m and 2 m'],['Made','Woven on the same lines as our carpets']]},
+    {id:'threads', name:'Polypropylene threads', tag:'Spun in-house', d:'The threads we spin for our own weaving, also supplied to other textile makers.',
+     s:[['Format','Cones'],['Material','Polypropylene'],['Made','Spun in Riyadh']]}
+  ];
+  const img = (id, n) => `assets/img/${id}-${n}.webp`;
+  const $ = id => document.getElementById(id);
+  const fan = $('fan');
+  fan.innerHTML = P.map(c => `<button class="card" data-id="${c.id}" aria-label="See ${c.name}">
+    <img src="${img(c.id,1)}" alt="" loading="lazy" decoding="async">
+    <span class="meta"><b>${c.name}</b><span>${c.tag}</span></span></button>`).join('');
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const prog = el => clamp(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight));
+
+  /* 1. Film. Nothing is enlarged more than ~1.3x, so photos and video stay sharp. */
+  const intro = $('intro'), rug = $('rug'), rugL = rug.parentElement, film = $('film'), mach = $('machine');
+  const shade = $('shade'), title = $('title'), bar = $('bar'), v1 = $('v1'), v2 = $('v2');
+  const caps = [...document.querySelectorAll('.cap')];
+  let loaded = false;
+  const load = () => { if (loaded) return; loaded = true; [v1, v2].forEach(v => { const s = v.querySelector('source'); s.src = s.dataset.src; v.load(); }); };
+  const run = (v, on) => on ? (v.paused && v.play().catch(() => {})) : (!v.paused && v.pause());
+  function filmFrame() {
+    const p = prog(intro); if (p > .01) load();
+    rug.style.transform = `scale(${1 + io(seg(p, 0, .3)) * .3})`;
+    rugL.style.opacity = 1 - seg(p, .26, .32);
+    title.style.opacity = 1 - seg(p, .02, .1);
+    const o = io(seg(p, .1, .3));
+    film.style.opacity = o > 0 ? 1 - seg(p, .6, .68) : 0;
+    film.style.clipPath = `circle(${o * 80}% at 50% 34%)`;
+    film.style.transform = `scale(${1.18 - o * .18 + seg(p, .3, .66) * .12})`;
+    const m = io(seg(p, .58, .68));
+    mach.style.opacity = m; mach.style.transform = `scale(${1.12 - m * .12 + seg(p, .68, 1) * .08})`;
+    shade.style.opacity = seg(p, .82, 1) * .65;
+    run(v1, p > .08 && p < .7 && p > 0); run(v2, p > .55 && p < 1);
+    caps.forEach(c => { const a = +c.dataset.in, b = +c.dataset.out; const t = seg(p, a, a + .05) * (1 - seg(p, b - .05, b));
+      c.style.opacity = t; c.style.transform = `translateY(${(1 - t) * 26}px)`; });
+    bar.style.transform = `scaleX(${p})`;
+  }
+
+  /* 3. The key slides into the keyhole, turns, and the door opens */
+  const ks = $('story'), key = $('thekey'), hole = $('keyhole'), door = $('door'), kcap = $('kcap');
+  function keyFrame() {
+    const p = prog(ks);
+    const slide = io(seg(p, 0, .38));                 // travel in from the left
+    const turn = io(seg(p, .4, .52));                 // quarter turn in the lock
+    const x = (-1 + slide) * (innerWidth * .6 + 520); // ends with the bit inside the keyhole
+    key.style.transform = `translate3d(calc(-96% + ${x}px),0,0) rotateX(${turn * 75}deg)`;
+    key.style.opacity = 1 - seg(p, .54, .62);
+    hole.style.opacity = 1 - seg(p, .56, .64);
+    kcap.style.opacity = 1 - seg(p, .3, .4);
+    door.style.clipPath = `circle(${io(seg(p, .55, .78)) * 150}% at 50% 50%)`;
+  }
+
+  /* 4. Journey moves sideways */
+  const jr = $('journey'), track = $('track'), jbar = $('jbar'), wide = matchMedia('(min-width: 761px)');
+  function journeyFrame() {
+    if (!wide.matches) { track.style.transform = ''; return; }
+    const p = prog(jr), dist = Math.max(0, track.scrollWidth - innerWidth);
+    track.style.transform = `translate3d(${-dist * io(p)}px,0,0)`; jbar.style.transform = `scaleX(${p})`;
+  }
+
+  let ticking = false;
+  const frame = () => { ticking = false; filmFrame(); keyFrame(); journeyFrame(); };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  if (!reduce) { addEventListener('scroll', req, {passive: true}); addEventListener('resize', req); frame(); }
+  else { load(); v2.play().catch(() => {}); }
+
+  /* Numbers count up once */
+  const cio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; cio.unobserve(en.target); if (reduce) return;
+    const el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '', start = el.dataset.plain ? end - 40 : 0, t0 = performance.now();
+    const tick = t => { const k = clamp((t - t0) / 1600); el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), {threshold: .6});
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  /* Menu */
+  const menu = $('menu'), mb = $('menubtn'), mimg = $('menuimg');
+  const setMenu = on => { menu.classList.toggle('open', on); mb.setAttribute('aria-expanded', on); menu.setAttribute('aria-hidden', !on);
+    mb.querySelector('span').textContent = on ? 'Close' : 'Menu'; document.body.style.overflow = on ? 'hidden' : ''; };
+  mb.onclick = () => setMenu(!menu.classList.contains('open'));
+  menu.querySelectorAll('a[data-img]').forEach(a => {
+    const swap = () => { if (mimg.getAttribute('src') === a.dataset.img) return; mimg.style.opacity = 0; setTimeout(() => { mimg.src = a.dataset.img; mimg.style.opacity = 1; }, 200); };
+    a.addEventListener('mouseenter', swap); a.addEventListener('focus', swap); a.addEventListener('click', () => setMenu(false));
+  });
+
+  /* Product view */
+  const view = $('view'), photo = $('photo'), thumbs = $('thumbs'), count = $('count');
+  let last = null;
+  const pics = () => [...photo.querySelectorAll('img')];
+  const show = i => { pics().forEach((im, k) => im.classList.toggle('on', k === i)); thumbs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); count.textContent = `0${i + 1} / 04`; };
+  const step = d => { const i = pics().findIndex(im => im.classList.contains('on')); show((i + d + 4) % 4); };
+  const rect = el => { const b = el.getBoundingClientRect(); return `inset(${b.top}px ${innerWidth - b.right}px ${innerHeight - b.bottom}px ${b.left}px)`; };
+  function open(id, card, push = true) {
+    const c = P.find(x => x.id === id); if (!c) return;
+    last = card || fan.querySelector(`[data-id="${id}"]`);
+    if (last) { view.style.transition = 'none'; view.style.clipPath = rect(last); view.offsetWidth; view.style.transition = ''; view.style.clipPath = ''; }
+    pics().forEach(n => n.remove());
+    for (let k = 1; k <= 4; k++) { const im = new Image(); im.src = img(id, k); im.alt = `${c.name}, photo ${k}`; im.decoding = 'async'; photo.insertBefore(im, count); }
+    thumbs.innerHTML = [1, 2, 3, 4].map(k => `<button aria-label="Photo ${k}"><img src="${img(id, k)}" alt="" loading="lazy"></button>`).join('');
+    thumbs.querySelectorAll('button').forEach((b, k) => b.onclick = () => show(k));
+    $('view-h').textContent = c.name; $('d1').textContent = c.d;
+    $('spec').innerHTML = c.s.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    requestAnimationFrame(() => { show(0); view.classList.add('open'); view.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('close').focus({preventScroll: true}); });
+    if (push) history.pushState({p: id}, '', `#${id}`);
+  }
+  function close(pop = false) {
+    if (!view.classList.contains('open')) return;
+    if (last) view.style.clipPath = rect(last);
+    view.classList.remove('open'); view.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+    setTimeout(() => view.style.clipPath = '', 900);
+    if (last) last.focus({preventScroll: true});
+    if (!pop && history.state && history.state.p) history.back();
+  }
+  fan.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) open(b.dataset.id, b); });
+  $('close').onclick = () => close();
+  $('tovisit').onclick = e => { e.preventDefault(); close(); setTimeout(() => $('visit').scrollIntoView({behavior: 'smooth'}), 450); };
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (menu.classList.contains('open')) setMenu(false); else close(); }
+    if (!view.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
+  });
+  addEventListener('popstate', () => { const id = location.hash.slice(1); P.some(c => c.id === id) ? open(id, null, false) : close(true); });
+  let sx = 0;
+  photo.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive: true});
+  photo.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); });
+  if (P.some(c => '#' + c.id === location.hash)) open(location.hash.slice(1), null, false);
+
+  /* "View" cursor over products (mouse only) */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const cur = $('cursor'); let mx = 0, my = 0, cx = 0, cy = 0, live = false;
+    const loop = () => { cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.translate = `${cx}px ${cy}px`; if (live) requestAnimationFrame(loop); };
+    fan.addEventListener('mouseenter', () => { live = true; cur.classList.add('on'); requestAnimationFrame(loop); });
+    fan.addEventListener('mouseleave', () => { live = false; cur.classList.remove('on'); });
+    fan.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!cx) { cx = mx; cy = my; } });
+  }
+})();
+</script>
+</body>
+</html>
