@@ -163,21 +163,51 @@ h2{margin:0;font:400 clamp(40px,5.4vw,88px)/1.02 var(--serif);letter-spacing:-.0
 .people .pull{margin-top:30px;padding-left:20px;border-left:1px solid var(--ox);font:400 italic 22px/1.4 var(--serif)}
 @media (max-width:860px){.people{grid-template-columns:1fr}}
 
-/* ---------- 7. products ---------- */
-.products{padding:clamp(110px,15vh,170px) 0 clamp(80px,10vh,120px);overflow:hidden}
-.products .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:0 var(--pad);margin-bottom:clamp(40px,6vh,72px)}
-.products .head p{margin:0;max-width:40ch;color:var(--mute)}
-.fan{display:flex;justify-content:center;gap:clamp(12px,1.6vw,24px);padding:44px var(--pad) 24px}
-.card{position:relative;flex:0 0 clamp(220px,21vw,310px);aspect-ratio:3/4.3;border:0;padding:0;background:#16110f;border-radius:2px;overflow:hidden;text-align:left;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
-.card:nth-child(1){--r:-6deg;--y:44px}.card:nth-child(2){--r:-2deg;--y:8px}.card:nth-child(3){--r:2deg;--y:8px}.card:nth-child(4){--r:6deg;--y:44px}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(13,10,9,.9))}
-.card .meta{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
-.card .meta b{display:block;font:400 clamp(24px,2.1vw,32px)/1.05 var(--serif)}
-.card .meta span{display:block;margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
-.card:hover,.card:focus-visible{--r:0deg;--y:-14px;box-shadow:0 40px 90px rgba(0,0,0,.6);z-index:2}
-.card:hover img{transform:scale(1.04)}
-@media (max-width:860px){.fan{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:8px;scrollbar-width:none}.card{--r:0deg!important;--y:0px!important;flex-basis:72vw;scroll-snap-align:center}}
+/* ---------- 7. products: "explore the range" lineup ---------- */
+.products{padding:clamp(100px,14vh,160px) 0 clamp(80px,10vh,120px);overflow:hidden}
+.range{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr auto;gap:0 clamp(24px,4vw,64px);min-height:clamp(620px,92vh,900px);padding:0 var(--pad)}
+.rtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.rtop h2{font-size:clamp(32px,3.6vw,56px)}
+.rtop h2::after{content:"";display:block;width:56px;height:2px;margin-top:14px;background:var(--ox)}
+.rtop p{margin:0;max-width:40ch;color:var(--mute-d)}
+.lineup{position:relative;grid-column:1;min-height:440px;overflow:hidden}
+.lineup::after{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:1px;background:var(--line-d)}
+.item{position:absolute;bottom:6%;left:50%;width:auto;border:0;padding:0;background:none;transform-origin:50% 100%;transition:transform 1s var(--ease),opacity .8s var(--ease),filter .8s var(--ease);cursor:pointer}
+.item img{display:block;height:100%;width:auto;filter:drop-shadow(0 18px 18px rgba(23,17,15,.18))}
+.item::after{content:"";position:absolute;left:10%;right:10%;bottom:-8px;height:14px;border-radius:50%;background:radial-gradient(rgba(23,17,15,.3),transparent 70%)}
+.item.on img{animation:slice .8s var(--ease)}
+@property --bar{syntax:'<length>';inherits:false;initial-value:22px}
+@keyframes slice{from{--bar:0px}to{--bar:22px}}
+.item.on img{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 var(--bar),transparent var(--bar) 22px);mask-image:repeating-linear-gradient(90deg,#000 0 var(--bar),transparent var(--bar) 22px)}
+.item .tag{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute-d);opacity:0;transition:opacity .6s}
+.item.on .tag{opacity:1}
+.inthis{grid-column:2;grid-row:2;align-self:center;padding:26px 0;border-top:1px solid var(--line-d)}
+.ilabel{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin-top:18px}
+.ilabel:first-child{margin-top:0}
+.inthis h3{margin:10px 0 0;font:400 34px/1.05 var(--serif)}
+.inthis p{margin:12px 0 0;font-size:14.5px;color:var(--mute-d)}
+.inthis dl{margin:16px 0 0;display:grid}
+.inthis dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-d);font-size:13.5px}
+.inthis dt{color:var(--mute-d)}
+.variants{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.variants button{display:flex;flex-direction:column;align-items:center;gap:6px;width:62px;padding:0;border:0;background:none;font-size:11px;color:var(--mute-d)}
+.variants img{width:62px;height:62px;object-fit:cover;border-radius:2px;outline:1px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.variants button[aria-pressed="true"] img{outline-color:var(--ink)}
+.variants button[aria-pressed="true"]{color:var(--ink)}
+.ilink{margin-top:18px;padding:0;border:0;background:none;font-size:13px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:5px}
+.rnav{grid-column:1;grid-row:3;display:flex;align-items:center;gap:18px;padding:10px 0 0;font-size:12px;letter-spacing:.2em;color:var(--mute-d)}
+.rnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-d);background:none;display:grid;place-items:center;transition:background .3s,color .3s}
+.rnav button:hover{background:var(--ink);color:var(--bone)}
+.rnav svg{width:18px;height:18px}
+.rcta{grid-column:2;grid-row:3;justify-self:stretch;align-self:end;display:flex;justify-content:center;padding:16px 20px;background:var(--ink);color:var(--bone);text-decoration:none;font-size:13px;letter-spacing:.08em;transition:background .3s}
+.rcta:hover{background:var(--ox)}
+@media (max-width:900px){
+  .range{grid-template-columns:1fr;grid-template-rows:auto;min-height:0}
+  .lineup{min-height:56vh}.inthis,.rnav,.rcta{grid-column:1;grid-row:auto}
+  .rnav{justify-content:center}
+}
+.bone .specs td{color:var(--mute-d)}.bone .specs th,.bone .specs td{border-bottom-color:var(--line-d)}
+.bone .marquee{border-color:var(--line-d)}.bone .marquee span.a{color:var(--ox)}.bone .marquee span::after{background:var(--ox)}
 .specs{width:calc(100% - 2 * var(--pad));margin:clamp(70px,10vh,110px) var(--pad) 0;border-collapse:collapse;font-size:15px}
 .specwrap{overflow-x:auto}
 .specs caption{text-align:left;font:400 clamp(26px,2.6vw,38px)/1.1 var(--serif);padding-bottom:22px}
@@ -265,7 +295,6 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 @media (max-width:860px){.view{grid-template-columns:1fr;grid-template-rows:48svh auto}.view aside{padding-top:26px}}
 .cursor{position:fixed;left:0;top:0;z-index:45;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;transform:scale(0);transition:transform .35s var(--ease)}
 .cursor.on{transform:scale(1)}
-@media (hover:hover) and (pointer:fine){.fan .card{cursor:none}}
 
 @media (prefers-reduced-motion:reduce){
   .h3cue i{animation:none}.h3copy>*{animation:none;opacity:1;transform:none}
@@ -300,7 +329,6 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   <figure class="menuimg" aria-hidden="true"><img id="menuimg" src="assets/img/floor-poster.webp" alt=""></figure>
   <p class="menufoot">Exit 15, New Al Kharj Road, Second Industrial City, Riyadh &nbsp;&nbsp; <a href="tel:+966112919191" dir="ltr">+966 11 291 9191</a> &nbsp;&nbsp; <a href="mailto:info@rvf.sa">info@rvf.sa</a></p>
 </nav>
-<div class="cursor" id="cursor" aria-hidden="true">View</div>
 
 <main id="top">
 
@@ -408,12 +436,26 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   </div>
 
   <!-- 7. What we make -->
-  <section class="products" id="products" aria-labelledby="products-h">
-    <div class="head">
-      <div><span class="eyebrow">What we make</span><h2 id="products-h">Four lines, one factory.</h2></div>
-      <p>Tap a product for more photos and its details.</p>
+  <section class="products bone" id="products" aria-labelledby="products-h">
+    <div class="range">
+      <div class="rtop"><h2 id="products-h">Explore the range.</h2><p>Four product lines, all made in Riyadh. Choose one to see what is in it.</p></div>
+      <div class="lineup" id="lineup" role="group" aria-label="Products"></div>
+      <aside class="inthis" aria-live="polite">
+        <span class="ilabel">In this product</span>
+        <h3 id="i-name"></h3>
+        <p id="i-desc"></p>
+        <dl id="i-spec"></dl>
+        <span class="ilabel" id="i-vlabel"></span>
+        <div class="variants" id="i-var"></div>
+        <button class="ilink" id="i-photos">See all photos</button>
+      </aside>
+      <div class="rnav">
+        <button id="r-prev" aria-label="Previous product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="r-count">01 / 04</span>
+        <button id="r-next" aria-label="Next product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <a class="rcta" id="r-cta" href="mailto:info@rvf.sa">Ask about this product</a>
     </div>
-    <div class="fan" id="fan"></div>
     <div class="specwrap">
       <table class="specs">
         <caption>Product details</caption>
@@ -513,10 +555,47 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   ];
   const img = (id, n) => `assets/img/${id}-${n}.webp`;
   const $ = id => document.getElementById(id);
-  const fan = $('fan');
-  fan.innerHTML = P.map(c => `<button class="card" data-id="${c.id}" aria-label="See ${c.name}">
-    <img src="${img(c.id,1)}" alt="" loading="lazy" decoding="async">
-    <span class="meta"><b>${c.name}</b><span>${c.tag}</span></span></button>`).join('');
+  // lineup pictures are 3D renders; h = shown height relative to a 2 m roll
+  const R = {prayer: {pic: 'p-prayer', h: .46}, carpet: {pic: 'p-carpet', h: 1, vars: [['RVF classic', 'p-carpet', 'carpet-1'], ['Noir', 'p-noir', 'rug-noir'], ['Ruby', 'p-ruby', 'rug-ruby'], ['Emerald', 'p-emerald', 'rug-emerald']]},
+             upholstery: {pic: 'p-upholstery', h: .72}, threads: {pic: 'p-threads', h: .5}};
+  const line = $('lineup');
+  line.innerHTML = P.map((c, i) => `<button class="item" data-i="${i}" aria-label="${c.name}"><span class="tag">${c.name}</span><img src="assets/img/${R[c.id].pic}.webp" alt="${c.name}" decoding="async"></button>`).join('');
+  const items = [...line.children];
+  let act = 1;
+  function place() {
+    const n = P.length, H = line.clientHeight * .8, wide = line.clientWidth, gap = Math.min(wide * .27, 290);
+    items.forEach((el, i) => {
+      let k = ((i - act) % n + n) % n; if (k >= n / 2) k -= n;            // -2 … +1 around the active item
+      const on = k === 0, sc = on ? 1 : .74;
+      el.style.height = `${H * R[P[i].id].h}px`;
+      el.style.transform = `translateX(calc(-50% + ${k * gap}px)) scale(${sc})`;
+      el.style.opacity = Math.abs(k) >= 2 ? .28 : on ? 1 : .7;
+      el.style.filter = on ? 'none' : 'saturate(.55)';
+      el.style.zIndex = 10 - Math.abs(k);
+      el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
+    });
+    const c = P[act], r = R[c.id];
+    $('i-name').textContent = c.name; $('i-desc').textContent = c.d;
+    $('i-spec').innerHTML = c.s.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    $('r-count').textContent = `0${act + 1} / 0${n}`;
+    $('r-cta').href = `mailto:info@rvf.sa?subject=${encodeURIComponent('About: ' + c.name)}`;
+    const V = r.vars || [1, 2, 3, 4].map(k => [`Photo ${k}`, null, `${c.id}-${k}`]);
+    $('i-vlabel').textContent = r.vars ? 'Patterns' : 'Photos';
+    $('i-var').innerHTML = V.map(([label, pic, sw], k) => `<button aria-pressed="${k === 0 && !!r.vars}" data-k="${k}"><img src="assets/img/${sw}.webp" alt="" loading="lazy">${label}</button>`).join('');
+    [...$('i-var').children].forEach((b, k) => b.onclick = () => {
+      if (!r.vars) return open(c.id, items[act]);
+      const im = items[act].querySelector('img'); im.src = `assets/img/${V[k][1]}.webp`;
+      items[act].classList.remove('on'); void items[act].offsetWidth; items[act].classList.add('on');
+      [...$('i-var').children].forEach((x, j) => x.setAttribute('aria-pressed', j === k));
+    });
+  }
+  const go = d => { act = (act + d + P.length) % P.length; place(); };
+  line.addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; const i = +b.dataset.i; if (i === act) open(P[i].id, b); else { act = i; place(); } });
+  $('r-prev').onclick = () => go(-1); $('r-next').onclick = () => go(1);
+  $('i-photos').onclick = () => open(P[act].id, items[act]);
+  let tx = 0; line.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+  line.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
+  addEventListener('resize', place); place();
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -578,7 +657,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   const rect = el => { const b = el.getBoundingClientRect(); return `inset(${b.top}px ${innerWidth - b.right}px ${innerHeight - b.bottom}px ${b.left}px)`; };
   function open(id, card, push = true) {
     const c = P.find(x => x.id === id); if (!c) return;
-    last = card || fan.querySelector(`[data-id="${id}"]`);
+    last = card || items[P.findIndex(x => x.id === id)];
     if (last) { view.style.transition = 'none'; view.style.clipPath = rect(last); view.offsetWidth; view.style.transition = ''; view.style.clipPath = ''; }
     pics().forEach(n => n.remove());
     for (let k = 1; k <= 4; k++) { const im = new Image(); im.src = img(id, k); im.alt = `${c.name}, photo ${k}`; im.decoding = 'async'; photo.insertBefore(im, count); }
@@ -597,7 +676,6 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
     if (last) last.focus({preventScroll: true});
     if (!pop && history.state && history.state.p) history.back();
   }
-  fan.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) open(b.dataset.id, b); });
   $('close').onclick = () => close();
   $('tovisit').onclick = e => { e.preventDefault(); close(); setTimeout(() => $('visit').scrollIntoView({behavior: 'smooth'}), 450); };
   addEventListener('keydown', e => {
@@ -611,14 +689,6 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   photo.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); });
   if (P.some(c => '#' + c.id === location.hash)) open(location.hash.slice(1), null, false);
 
-  /* "View" cursor over products (mouse only) */
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    const cur = $('cursor'); let mx = 0, my = 0, cx = 0, cy = 0, live = false;
-    const loop = () => { cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.translate = `${cx}px ${cy}px`; if (live) requestAnimationFrame(loop); };
-    fan.addEventListener('mouseenter', () => { live = true; cur.classList.add('on'); requestAnimationFrame(loop); });
-    fan.addEventListener('mouseleave', () => { live = false; cur.classList.remove('on'); });
-    fan.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!cx) { cx = mx; cy = my; } });
-  }
 })();
 </script>
 <script type="module">
