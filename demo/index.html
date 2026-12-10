@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Riyadh Velvet Factory is the largest carpet factory in Saudi Arabia. Founded in 1983 in Riyadh's Second Industrial City. Prayer rugs, light carpet, upholstery and polypropylene threads.">
 <meta name="theme-color" content="#0d0a09">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1602795493253-c1da1fed546a?auto=format&fit=max&w=2400&q=82" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/roll-tex.webp">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -65,14 +65,50 @@ h2{margin:0;font:400 clamp(40px,5.4vw,88px)/1.02 var(--serif);letter-spacing:-.0
 .menufoot a{text-decoration:none}
 @media (max-width:760px){.menu{grid-template-columns:1fr}.menuimg{display:none}}
 
+
+/* ---------- 0. 3D hero ---------- */
+.hero3d{position:relative;height:420vh;background:#000}
+.h3stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 68% 55%,#1c1412 0%,#070505 55%,#000 100%)}
+#roll{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h3fallback{display:none;position:absolute;right:8%;top:12%;height:76%;width:auto;object-fit:contain;opacity:.9}
+.no3d .h3fallback{display:block}
+.h3rail{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;color:var(--mute)}
+.h3rail i{display:block;width:1px;height:120px;background:var(--line)}
+.h3rail b{display:block;width:1px;height:100%;background:var(--bone);transform-origin:top;transform:scaleY(0)}
+.h3copy{position:absolute;left:calc(var(--pad) + 70px);top:50%;transform:translateY(-50%);width:min(440px,40vw)}
+.h3block{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
+.h3block>*{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.h3block.on>*{opacity:1;transform:none}
+.h3block.on>*:nth-child(2){transition-delay:.06s}.h3block.on>*:nth-child(3){transition-delay:.12s}.h3block.on>*:nth-child(4){transition-delay:.18s}.h3block.on>*:nth-child(5){transition-delay:.24s}.h3block.on>*:nth-child(6){transition-delay:.3s}.h3block.on>*:nth-child(7){transition-delay:.36s}
+.h3block h1{margin:6px 0 0;font:400 clamp(30px,3vw,46px)/1.08 var(--serif)}
+.h3ar{display:block;text-align:left;font:400 clamp(22px,2vw,30px)/1.2 var(--ruqaa);color:var(--brass)}
+.h3label{display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+.h3big{margin:30px 0 0;font:400 clamp(24px,2.2vw,34px)/1.1 var(--serif);letter-spacing:0}
+.h3block p{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute);max-width:38ch}
+.h3cap{position:absolute;right:var(--pad);bottom:28px;margin:0;font:italic 400 14px/1 var(--serif);color:var(--mute)}
+.h3cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.h3cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--bone),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+.h3shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 28%,transparent 52%)}
+.h3fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .h3rail{display:none}
+  .h3copy{left:var(--pad);right:var(--pad);top:auto;bottom:90px;transform:none;width:auto;height:44vh}
+  .h3block{top:auto;bottom:0;transform:none}
+  .h3big{margin-top:16px;font-size:24px}
+  .h3block p{font-size:13px}
+  .h3cap{display:none}
+  .h3shade{background:linear-gradient(transparent 38%,rgba(0,0,0,.75) 58%,rgba(0,0,0,.92) 100%)}
+  .h3stage{background:radial-gradient(ellipse 90% 50% at 50% 28%,#1c1412 0%,#070505 55%,#000 100%)}
+  .h3fallback{left:50%;right:auto;top:10%;height:40%;transform:translateX(-50%)}
+}
 /* ---------- 1. cinematic intro ---------- */
-.intro{position:relative;height:560vh}
+.intro{position:relative;height:480vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 .layer{position:absolute;inset:0}
 .rug img,.film video,.machine video{width:100%;height:100%;object-fit:cover;will-change:transform}
 .rug img{transform-origin:50% 34%}
-.film,.machine{opacity:0}
-.film{clip-path:circle(0% at 50% 34%)}
+.machine{opacity:0}
+.film{clip-path:circle(0% at 50% 50%)}
 .shade{background:#000;opacity:0;pointer-events:none}
 .vignette{background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.82) 100%);pointer-events:none}
 .title{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(44px,9vh,96px);pointer-events:none;background:linear-gradient(transparent 38%,rgba(0,0,0,.82))}
@@ -261,6 +297,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 @media (hover:hover) and (pointer:fine){.fan .card{cursor:none}}
 
 @media (prefers-reduced-motion:reduce){
+  .hero3d{height:100vh}.h3cue i{animation:none}
   .intro{height:100vh}.rug{opacity:0}.machine{opacity:1}.shade{opacity:.5}
   .keyscene{height:auto}.kstage{position:relative;height:auto;min-height:100vh}.thekey,.keyhole,.kcap{display:none}.door{position:relative;clip-path:none;min-height:100vh}
   .journey{height:auto}.jstage{position:static;height:auto;padding:80px 0}.track{width:auto;overflow-x:auto}
@@ -297,23 +334,56 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 
 <main id="top">
 
+  <!-- 0. 3D hero: a light-carpet roll turns and unrolls on black -->
+  <section class="hero3d" id="hero" aria-label="Riyadh Velvet Factory">
+    <div class="h3stage">
+      <canvas id="roll" aria-hidden="true"></canvas>
+      <div class="h3shade" aria-hidden="true"></div>
+      <img class="h3fallback" src="assets/img/carpet-1.webp" alt="" aria-hidden="true">
+      <div class="h3rail" aria-hidden="true"><span id="h3idx">01</span><i><b id="h3bar"></b></i><span>03</span></div>
+      <div class="h3copy">
+        <div class="h3block on" data-in="-1" data-out=".26">
+          <span class="h3ar" lang="ar" dir="rtl">مصنع الرياض المخملي</span>
+          <h1>Riyadh Velvet Factory</h1>
+          <p>The largest carpet factory in Saudi Arabia.</p>
+          <h2 class="h3big">Since 1983</h2>
+          <p>Founded in 1406 H with eight machines.</p>
+          <h2 class="h3big">Riyadh</h2>
+          <p>Second Industrial City, Exit 15, New Al Kharj Road.</p>
+        </div>
+        <div class="h3block" data-in=".3" data-out=".56">
+          <span class="h3label">Light carpet</span>
+          <h2 class="h3big">1.4 m and 2 m</h2>
+          <p>Woven in two widths and delivered in rolls.</p>
+          <h2 class="h3big">Velvet pile</h2>
+          <p>Soft, light and rich in colour.</p>
+          <h2 class="h3big">Made here</h2>
+          <p>Spun, woven and finished under one roof.</p>
+        </div>
+        <div class="h3block" data-in=".6" data-out="1.2">
+          <span class="h3label">The factory</span>
+          <h2 class="h3big">100 machines</h2>
+          <p>From eight in 1983 to one hundred today.</p>
+          <h2 class="h3big">500+ people</h2>
+          <p>Including 100 Saudi women on our lines.</p>
+          <h2 class="h3big">Step inside</h2>
+          <p>Keep scrolling to walk onto the factory floor.</p>
+        </div>
+      </div>
+      <p class="h3cap">Light carpet roll, Riyadh Velvet Factory</p>
+      <span class="h3cue"><i></i>Scroll</span>
+      <div class="h3fade" id="h3fade"></div>
+    </div>
+  </section>
+
   <!-- 1. Film: carpet → into the factory → to a machine -->
   <section class="intro" id="intro" aria-label="Introduction">
     <div class="stage">
-      <div class="layer rug"><img id="rug" src="https://images.unsplash.com/photo-1602795493253-c1da1fed546a?auto=format&fit=max&w=2400&q=82" onerror="this.onerror=null;this.src='assets/img/floor-poster.webp'" alt="A dark, richly patterned carpet lit by a soft beam of light" width="2400" height="3600" fetchpriority="high"></div>
       <div class="layer film" id="film"><video id="v1" muted loop playsinline preload="none" poster="assets/img/floor-poster.webp" aria-hidden="true"><source data-src="assets/video/floor.mp4" type="video/mp4"></video></div>
       <div class="layer machine" id="machine"><video id="v2" muted loop playsinline preload="none" poster="assets/img/machine-poster.webp" aria-hidden="true"><source data-src="assets/video/machine.mp4" type="video/mp4"></video></div>
       <div class="layer shade" id="shade"></div>
       <div class="layer vignette"></div>
-      <div class="layer title" id="title">
-        <span class="arname" lang="ar" dir="rtl">مصنع الرياض المخملي</span>
-        <h1>Riyadh<br><em>Velvet</em> Factory</h1>
-        <div class="row">
-          <p>The largest carpet factory in Saudi Arabia. Weaving in Riyadh’s Second Industrial City since 1983.</p>
-          <span class="cue"><i></i>Scroll to enter</span>
-        </div>
-      </div>
-      <div class="cap" data-in=".24" data-out=".42"><span class="eyebrow">Second Industrial City, Riyadh</span><strong>Step inside the factory.</strong></div>
+      <div class="cap" data-in=".12" data-out=".42"><span class="eyebrow">Second Industrial City, Riyadh</span><strong>Step inside the factory.</strong></div>
       <div class="cap" data-in=".42" data-out=".58"><span class="eyebrow">1983 · 1406 H</span><strong>It began with eight machines.</strong></div>
       <div class="cap" data-in=".62" data-out=".8"><span class="eyebrow">Today</span><strong>One hundred machines, one roof.</strong><p>We spin our threads, weave and finish every piece here in Riyadh.</p></div>
       <div class="cap" data-in=".84" data-out="1.2"><span class="eyebrow">Keep scrolling</span><strong>RVF, in brief.</strong></div>
@@ -512,25 +582,22 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   const prog = el => clamp(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight));
 
   /* 1. Film. Nothing is enlarged more than ~1.3x, so photos and video stay sharp. */
-  const intro = $('intro'), rug = $('rug'), rugL = rug.parentElement, film = $('film'), mach = $('machine');
-  const shade = $('shade'), title = $('title'), bar = $('bar'), v1 = $('v1'), v2 = $('v2');
+  const intro = $('intro'), film = $('film'), mach = $('machine');
+  const shade = $('shade'), bar = $('bar'), v1 = $('v1'), v2 = $('v2');
   const caps = [...document.querySelectorAll('.cap')];
   let loaded = false;
   const load = () => { if (loaded) return; loaded = true; [v1, v2].forEach(v => { const s = v.querySelector('source'); s.src = s.dataset.src; v.load(); }); };
   const run = (v, on) => on ? (v.paused && v.play().catch(() => {})) : (!v.paused && v.pause());
   function filmFrame() {
-    const p = prog(intro); if (p > .01) load();
-    rug.style.transform = `scale(${1 + io(seg(p, 0, .3)) * .3})`;
-    rugL.style.opacity = 1 - seg(p, .26, .32);
-    title.style.opacity = 1 - seg(p, .02, .1);
-    const o = io(seg(p, .1, .3));
-    film.style.opacity = o > 0 ? 1 - seg(p, .6, .68) : 0;
-    film.style.clipPath = `circle(${o * 80}% at 50% 34%)`;
+    const p = prog(intro); if (intro.getBoundingClientRect().top < innerHeight * 2) load();
+    const o = io(seg(p, 0, .2));
+    film.style.opacity = 1 - seg(p, .6, .68);
+    film.style.clipPath = `circle(${o * 80}% at 50% 50%)`;
     film.style.transform = `scale(${1.18 - o * .18 + seg(p, .3, .66) * .12})`;
     const m = io(seg(p, .58, .68));
     mach.style.opacity = m; mach.style.transform = `scale(${1.12 - m * .12 + seg(p, .68, 1) * .08})`;
     shade.style.opacity = seg(p, .82, 1) * .65;
-    run(v1, p > .08 && p < .7 && p > 0); run(v2, p > .55 && p < 1);
+    run(v1, p > -.01 && p < .7 && intro.getBoundingClientRect().top < innerHeight); run(v2, p > .55 && p < 1);
     caps.forEach(c => { const a = +c.dataset.in, b = +c.dataset.out; const t = seg(p, a, a + .05) * (1 - seg(p, b - .05, b));
       c.style.opacity = t; c.style.transform = `translateY(${(1 - t) * 26}px)`; });
     bar.style.transform = `scaleX(${p})`;
@@ -634,6 +701,162 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
     fan.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!cx) { cx = mx; cy = my; } });
   }
 })();
+</script>
+<script type="module">
+/* 3D hero: a light-carpet roll on black that turns and unrolls as you scroll. */
+const $ = id => document.getElementById(id);
+const hero = $('hero'), canvas = $('roll'), fade = $('h3fade'), idx = $('h3idx'), hbar = $('h3bar');
+const blocks = [...document.querySelectorAll('.h3block')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const prog = () => clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight));
+
+/* text panels (work even without 3D) */
+function copyFrame(p) {
+  blocks.forEach((b, i) => { const on = p >= +b.dataset.in && p < +b.dataset.out; b.classList.toggle('on', on); if (on) idx.textContent = '0' + (i + 1); });
+  hbar.style.transform = `scaleY(${p})`;
+  fade.style.opacity = seg(p, .9, 1);
+}
+let cp = false;
+const copyReq = () => { if (!cp) { cp = true; requestAnimationFrame(() => { cp = false; copyFrame(prog()); }); } };
+addEventListener('scroll', copyReq, {passive: true}); copyFrame(prog());
+
+let THREE;
+try {
+  if (reduce) throw 0;
+  const test = document.createElement('canvas').getContext('webgl2');
+  if (!test) throw 0;
+  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+} catch (e) { document.documentElement.classList.add('no3d'); }
+
+if (THREE) {
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(28, 1, .1, 100);
+
+  /* carpet dimensions (scene units ≈ metres) */
+  const W = 2.0;                     // roll width (a 2 m light carpet)
+  const RUG = W * 1482 / 979;        // one pattern repeat along the length
+  const L = RUG * 3.2;               // strip length on the roll
+  const TH = .028, B = TH * 1.12, R0 = .07, N = 420;
+
+  const tex = await new THREE.TextureLoader().loadAsync('assets/img/roll-tex.webp');
+  tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const mkStrip = (withUV) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 2 * 3), 3));
+    if (withUV) { const uv = new Float32Array(N * 2 * 2); for (let i = 0; i < N; i++) { const v = (i / (N - 1)) * L / RUG; uv.set([0, v, 1, v], i * 4); } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+    const ix = []; for (let i = 0; i < N - 1; i++) { const a = i * 2; ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    g.setIndex(ix); return g;
+  };
+  const gTop = mkStrip(true), gBot = mkStrip(false), gE1 = mkStrip(false), gE2 = mkStrip(false);
+  const mTop = new THREE.MeshPhysicalMaterial({map: tex, roughness: .78, sheen: .7, sheenRoughness: .38, sheenColor: new THREE.Color('#b8604c'), side: THREE.DoubleSide});
+  const mBack = new THREE.MeshStandardMaterial({color: '#2a211c', roughness: 1, side: THREE.DoubleSide});
+  const mEdge = new THREE.MeshStandardMaterial({color: '#3b1410', roughness: .9, side: THREE.DoubleSide});
+  const rug = new THREE.Group();
+  [[gTop, mTop], [gBot, mBack], [gE1, mEdge], [gE2, mEdge]].forEach(([g, m]) => rug.add(new THREE.Mesh(g, m)));
+  scene.add(rug);
+
+  /* soft contact shadow */
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false}));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .001; rug.add(shadow);
+
+  /* light like a museum vitrine */
+  scene.add(new THREE.AmbientLight('#ffffff', .12));
+  const key = new THREE.SpotLight('#fff1e2', 90, 30, .5, .9, 1.6); key.position.set(-2.5, 6, 4); scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight('#c9d6ff', 1.1); rim.position.set(4, 3, -5); scene.add(rim);
+  const fill = new THREE.PointLight('#ff9b7a', 4, 12, 2); fill.position.set(3, .6, 3); scene.add(fill);
+
+  /* path of the carpet's centre line in the x/y plane; z is across the width */
+  const px = new Float32Array(N), py = new Float32Array(N), nx = new Float32Array(N), ny = new Float32Array(N), sArr = new Float32Array(N);
+  for (let i = 0; i < N; i++) sArr[i] = i / (N - 1) * L;
+  const bez = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
+
+  function build(sOut, time) {
+    const Lr = Math.max(L - sOut, .5);
+    const thetaOf = s => (-R0 + Math.sqrt(R0 * R0 + B * s / Math.PI)) * 2 * Math.PI / B;
+    const thEnd = thetaOf(Lr), Rout = R0 + B * thEnd / (2 * Math.PI), cy = Rout + TH / 2;
+    const phi0 = Math.PI / 2 - thEnd;                       // the loose end always leaves from the top
+    // tail: over the top of the roll, down to the floor, then flat
+    const D = Rout + 1.1, k = D * .55;
+    const E = [0, cy + Rout], F = [-D, TH / 2];
+    const bz = [], bl = [0]; const S = 60;
+    for (let j = 0; j <= S; j++) { const t = j / S; bz.push([bez(t, E[0], E[0] - k, F[0] + k, F[0]), bez(t, E[1], E[1], F[1], F[1])]); if (j) bl.push(bl[j - 1] + Math.hypot(bz[j][0] - bz[j - 1][0], bz[j][1] - bz[j - 1][1])); }
+    const bLen = bl[S];
+    for (let i = 0; i < N; i++) {
+      const s = L - sArr[i];                                // i = 0 is the free end
+      if (s <= Lr) {
+        const th = thetaOf(Lr - (Lr - s)), r = R0 + B * th / (2 * Math.PI), a = th + phi0;
+        px[i] = r * Math.cos(a); py[i] = cy + r * Math.sin(a);
+      } else {
+        const d = s - Lr;                                   // distance from the roll along the tail
+        if (d <= bLen) { let j = 1; while (j < S && bl[j] < d) j++; const f = (d - bl[j - 1]) / (bl[j] - bl[j - 1] || 1);
+          px[i] = bz[j - 1][0] + (bz[j][0] - bz[j - 1][0]) * f; py[i] = bz[j - 1][1] + (bz[j][1] - bz[j - 1][1]) * f; }
+        else { px[i] = F[0] - (d - bLen); py[i] = F[1]; }
+      }
+    }
+    for (let i = 0; i < N; i++) {                           // normals: tangent turned 90°
+      const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1);
+      let tx = px[a] - px[b], ty = py[a] - py[b]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+      nx[i] = ty; ny[i] = -tx;
+    }
+    const top = gTop.attributes.position.array, bot = gBot.attributes.position.array, e1 = gE1.attributes.position.array, e2 = gE2.attributes.position.array;
+    const flutter = .2 * (.8 + .2 * Math.sin(time * 1.4));
+    for (let i = 0; i < N; i++) {
+      const d = L - sArr[i] - Lr;                            // >0 on the tail
+      const lift = d > 0 ? Math.pow(clamp(1 - (sOut - d) / 1.1), 2) * flutter : 0;  // one corner of the free end lifts
+      const ox = px[i] + nx[i] * TH / 2, oy = py[i] + ny[i] * TH / 2, ix = px[i] - nx[i] * TH / 2, iy = py[i] - ny[i] * TH / 2;
+      const o = i * 6;
+      top.set([ox, oy, -W / 2, ox, oy + lift, W / 2], o);
+      bot.set([ix, iy, -W / 2, ix, iy + lift, W / 2], o);
+      e1.set([ox, oy, -W / 2, ix, iy, -W / 2], o);
+      e2.set([ox, oy + lift, W / 2, ix, iy + lift, W / 2], o);
+    }
+    [gTop, gBot, gE1, gE2].forEach(g => { g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); });
+    shadow.scale.set(Rout * 3.4 + .4, 1, W * 1.25); shadow.position.x = -.05;
+    return Rout;
+  }
+
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+  const narrow = matchMedia('(max-width: 760px)');
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  let visible = true, last = performance.now(), sm = 0;
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(hero);
+  function loop(now) {
+    if (!visible || document.hidden) return;
+    const t = now / 1000, p = prog();
+    sm += (p - sm) * Math.min(1, (now - last) / 120); last = now;   // smooth the scroll
+    const sOut = .55 + (L * .68) * io(seg(sm, .06, .82));
+    const Rout = build(sOut, t);
+    // the roll turns towards you, then the camera lowers onto the unrolled carpet
+    rug.rotation.y = -.95 + io(seg(sm, 0, .85)) * 1.25 + Math.sin(t * .25) * .04 + mx * .12;
+    rug.position.x = narrow.matches ? .35 : 1.15 - io(seg(sm, .2, .8)) * .6;
+    const dive = io(seg(sm, .78, 1));
+    const camD = (narrow.matches ? 10.5 : 7.2) - dive * 2.6;
+    camera.position.set(Math.sin(.35 + my * .05) * camD * .45, 1.9 + Rout - dive * .9 - my * .15, camD);
+    camera.lookAt(narrow.matches ? .35 : -.2, (narrow.matches ? -1.15 : .55) - dive * .3, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) requestAnimationFrame(loop); });
+  requestAnimationFrame(loop);
+}
 </script>
 </body>
 </html>
