@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Riyadh Velvet Factory is the largest carpet factory in Saudi Arabia. Founded in 1983 in Riyadh's Second Industrial City. Prayer rugs, light carpet, upholstery and polypropylene threads.">
 <meta name="theme-color" content="#0d0a09">
-<link rel="preload" as="image" href="assets/img/roll-tex.webp">
+<link rel="preload" as="image" href="assets/img/rug-noir.webp">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,66 +66,37 @@ h2{margin:0;font:400 clamp(40px,5.4vw,88px)/1.02 var(--serif);letter-spacing:-.0
 @media (max-width:760px){.menu{grid-template-columns:1fr}.menuimg{display:none}}
 
 
-/* ---------- 0. 3D hero ---------- */
-.hero3d{position:relative;height:420vh;background:#000}
-.h3stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 68% 55%,#1c1412 0%,#070505 55%,#000 100%)}
+/* ---------- 0. hero ---------- */
+.hero3d{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#000}
 #roll{position:absolute;inset:0;width:100%;height:100%;display:block}
-.h3fallback{display:none;position:absolute;right:8%;top:12%;height:76%;width:auto;object-fit:contain;opacity:.9}
+.h3fallback{display:none;position:absolute;right:10%;top:14%;height:72%;width:auto}
 .no3d .h3fallback{display:block}
-.h3rail{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;color:var(--mute)}
-.h3rail i{display:block;width:1px;height:120px;background:var(--line)}
-.h3rail b{display:block;width:1px;height:100%;background:var(--bone);transform-origin:top;transform:scaleY(0)}
-.h3copy{position:absolute;left:calc(var(--pad) + 70px);top:50%;transform:translateY(-50%);width:min(440px,40vw)}
-.h3block{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
-.h3block>*{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
-.h3block.on>*{opacity:1;transform:none}
-.h3block.on>*:nth-child(2){transition-delay:.06s}.h3block.on>*:nth-child(3){transition-delay:.12s}.h3block.on>*:nth-child(4){transition-delay:.18s}.h3block.on>*:nth-child(5){transition-delay:.24s}.h3block.on>*:nth-child(6){transition-delay:.3s}.h3block.on>*:nth-child(7){transition-delay:.36s}
-.h3block h1{margin:6px 0 0;font:400 clamp(30px,3vw,46px)/1.08 var(--serif)}
+.h3shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.5) 26%,transparent 46%)}
+.h3copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-46%);width:min(420px,36vw)}
+.h3copy>*{opacity:0;transform:translateY(16px);animation:h3in 1.1s var(--ease) forwards}
+.h3copy>*:nth-child(2){animation-delay:.08s}.h3copy>*:nth-child(3){animation-delay:.16s}.h3copy>*:nth-child(4){animation-delay:.3s}.h3copy>*:nth-child(5){animation-delay:.36s}.h3copy>*:nth-child(6){animation-delay:.5s}.h3copy>*:nth-child(7){animation-delay:.56s}.h3copy>*:nth-child(8){animation-delay:.7s}.h3copy>*:nth-child(9){animation-delay:.76s}
+@keyframes h3in{to{opacity:1;transform:none}}
 .h3ar{display:block;text-align:left;font:400 clamp(22px,2vw,30px)/1.2 var(--ruqaa);color:var(--brass)}
-.h3label{display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
-.h3big{margin:30px 0 0;font:400 clamp(24px,2.2vw,34px)/1.1 var(--serif);letter-spacing:0}
-.h3block p{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute);max-width:38ch}
+.h3copy h1{margin:6px 0 0;font:400 clamp(32px,3.2vw,50px)/1.06 var(--serif)}
+.h3big{margin:30px 0 0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--serif);letter-spacing:0}
+.h3copy p{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute);max-width:38ch}
 .h3cap{position:absolute;right:var(--pad);bottom:28px;margin:0;font:italic 400 14px/1 var(--serif);color:var(--mute)}
-.h3cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.h3cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);text-decoration:none}
 .h3cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--bone),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
-.h3shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 28%,transparent 52%)}
-.h3fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 @media (max-width:760px){
-  .h3rail{display:none}
-  .h3copy{left:var(--pad);right:var(--pad);top:auto;bottom:90px;transform:none;width:auto;height:44vh}
-  .h3block{top:auto;bottom:0;transform:none}
-  .h3big{margin-top:16px;font-size:24px}
-  .h3block p{font-size:13px}
+  .h3shade{background:linear-gradient(transparent 36%,rgba(0,0,0,.8) 56%,rgba(0,0,0,.95) 100%)}
+  .h3copy{top:auto;bottom:84px;transform:none;width:auto;right:var(--pad)}
+  .h3big{margin-top:14px;font-size:22px}.h3copy h1{font-size:30px}
+  .h3copy p{font-size:12.5px}.h3copy>*:nth-child(n+6){display:none}
   .h3cap{display:none}
-  .h3shade{background:linear-gradient(transparent 38%,rgba(0,0,0,.75) 58%,rgba(0,0,0,.92) 100%)}
-  .h3stage{background:radial-gradient(ellipse 90% 50% at 50% 28%,#1c1412 0%,#070505 55%,#000 100%)}
-  .h3fallback{left:50%;right:auto;top:10%;height:40%;transform:translateX(-50%)}
+  .h3fallback{left:50%;right:auto;top:10%;height:42%;transform:translateX(-50%)}
 }
-/* ---------- 1. cinematic intro ---------- */
-.intro{position:relative;height:480vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-.layer{position:absolute;inset:0}
-.rug img,.film video,.machine video{width:100%;height:100%;object-fit:cover;will-change:transform}
-.rug img{transform-origin:50% 34%}
-.machine{opacity:0}
-.film{clip-path:circle(0% at 50% 50%)}
-.shade{background:#000;opacity:0;pointer-events:none}
-.vignette{background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.82) 100%);pointer-events:none}
-.title{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(44px,9vh,96px);pointer-events:none;background:linear-gradient(transparent 38%,rgba(0,0,0,.82))}
-.title .arname{font:400 clamp(26px,3vw,44px)/1 var(--ruqaa);color:var(--brass);margin-bottom:18px}
-.title h1{margin:0;font:400 clamp(46px,9.2vw,156px)/.92 var(--serif);letter-spacing:-.02em}
-.title h1 em{font-style:italic}
-.title .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:30px;flex-wrap:wrap}
-.title p{margin:0;max-width:40ch;color:#ddd5c8}
-.cue{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
-.cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--bone),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.cap{position:absolute;left:var(--pad);bottom:clamp(48px,10vh,110px);max-width:min(740px,88vw);opacity:0;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.cap strong{display:block;font:400 clamp(34px,5.2vw,84px)/1.02 var(--serif)}
-.cap p{margin:18px 0 0;max-width:44ch;color:#e8e0d4}
-.bar{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;height:1px;background:var(--line)}
-.bar b{display:block;height:100%;background:var(--bone);transform-origin:left;transform:scaleX(0)}
-
+/* factory film */
+.film2{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.film2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film2::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.82))}
+.f2copy{position:relative;z-index:1;padding:0 var(--pad) clamp(56px,10vh,110px);max-width:860px}
+.f2copy p{margin:20px 0 0;max-width:46ch;color:#e6ddd0;font-size:17px}
 /* ---------- 2. at a glance (spec ledger) ---------- */
 .glance{padding:clamp(110px,16vh,180px) var(--pad) clamp(80px,12vh,140px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(40px,7vw,120px)}
 .glance p.lead{margin:26px 0 0;max-width:40ch;color:var(--mute);font-size:17px}
@@ -154,10 +125,10 @@ h2{margin:0;font:400 clamp(40px,5.4vw,88px)/1.02 var(--serif);letter-spacing:-.0
 .kcap{position:absolute;left:var(--pad);bottom:clamp(40px,8vh,80px);max-width:30ch;color:var(--mute);font-size:15px}
 
 /* ---------- 4. journey ---------- */
-.journey{position:relative;height:320vh}
-.jstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px)}
+.journey{position:relative}
+.jstage{display:flex;flex-direction:column;gap:clamp(28px,5vh,56px);padding:clamp(100px,14vh,160px) 0}
 .jhead{padding:0 var(--pad)}
-.track{display:flex;gap:clamp(20px,3vw,44px);padding:0 var(--pad);will-change:transform;width:max-content}
+.track{display:flex;gap:clamp(20px,3vw,44px);padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}.track::-webkit-scrollbar{display:none}.jcard{scroll-snap-align:start}
 .jcard{flex:0 0 clamp(270px,30vw,440px)}
 .jcard .slot,.jcard figure{margin:0;aspect-ratio:4/3;border-radius:2px;overflow:hidden}
 .jcard .slot{display:grid;place-items:center;border:1px dashed rgba(236,228,214,.3);color:var(--mute);font-size:13px;background:#14100e}
@@ -165,7 +136,7 @@ h2{margin:0;font:400 clamp(40px,5.4vw,88px)/1.02 var(--serif);letter-spacing:-.0
 .jcard b{display:block;margin-top:24px;font:400 clamp(44px,5vw,80px)/1 var(--serif)}
 .jcard h3{margin:10px 0 0;font:500 18px/1.3 var(--sans)}
 .jcard p{margin:8px 0 0;color:var(--mute);max-width:36ch}
-.jbar{margin:0 var(--pad);height:1px;background:var(--line)}
+.jhint{margin:0 var(--pad);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .jbar b{display:block;height:100%;background:var(--brass);transform-origin:left;transform:scaleX(0)}
 @media (max-width:760px){.journey{height:auto}.jstage{position:static;height:auto;padding:80px 0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}.jcard{flex-basis:78vw;scroll-snap-align:start}.jbar{display:none}}
 
@@ -297,8 +268,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 @media (hover:hover) and (pointer:fine){.fan .card{cursor:none}}
 
 @media (prefers-reduced-motion:reduce){
-  .hero3d{height:100vh}.h3cue i{animation:none}
-  .intro{height:100vh}.rug{opacity:0}.machine{opacity:1}.shade{opacity:.5}
+  .h3cue i{animation:none}.h3copy>*{animation:none;opacity:1;transform:none}
   .keyscene{height:auto}.kstage{position:relative;height:auto;min-height:100vh}.thekey,.keyhole,.kcap{display:none}.door{position:relative;clip-path:none;min-height:100vh}
   .journey{height:auto}.jstage{position:static;height:auto;padding:80px 0}.track{width:auto;overflow-x:auto}
   .marquee div,.cue i{animation:none}
@@ -319,7 +289,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 
 <nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
   <ol>
-    <li><a href="#glance" data-img="assets/img/floor-poster.webp"><small>01</small>At a glance</a></li>
+    <li><a href="#glance" data-img="assets/img/rug-noir.webp"><small>01</small>At a glance</a></li>
     <li><a href="#story" data-img="assets/img/prayer-1.webp"><small>02</small>Our story</a></li>
     <li><a href="#journey" data-img="assets/img/machine-poster.webp"><small>03</small>Our journey</a></li>
     <li><a href="#factory" data-img="assets/img/weaving.webp"><small>04</small>Under one roof</a></li>
@@ -334,60 +304,33 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 
 <main id="top">
 
-  <!-- 0. 3D hero: a light-carpet roll turns and unrolls on black -->
+  <!-- 0. Hero: three carpet rolls turning slowly on black -->
   <section class="hero3d" id="hero" aria-label="Riyadh Velvet Factory">
-    <div class="h3stage">
-      <canvas id="roll" aria-hidden="true"></canvas>
-      <div class="h3shade" aria-hidden="true"></div>
-      <img class="h3fallback" src="assets/img/carpet-1.webp" alt="" aria-hidden="true">
-      <div class="h3rail" aria-hidden="true"><span id="h3idx">01</span><i><b id="h3bar"></b></i><span>03</span></div>
-      <div class="h3copy">
-        <div class="h3block on" data-in="-1" data-out=".26">
-          <span class="h3ar" lang="ar" dir="rtl">مصنع الرياض المخملي</span>
-          <h1>Riyadh Velvet Factory</h1>
-          <p>The largest carpet factory in Saudi Arabia.</p>
-          <h2 class="h3big">Since 1983</h2>
-          <p>Founded in 1406 H with eight machines.</p>
-          <h2 class="h3big">Riyadh</h2>
-          <p>Second Industrial City, Exit 15, New Al Kharj Road.</p>
-        </div>
-        <div class="h3block" data-in=".3" data-out=".56">
-          <span class="h3label">Light carpet</span>
-          <h2 class="h3big">1.4 m and 2 m</h2>
-          <p>Woven in two widths and delivered in rolls.</p>
-          <h2 class="h3big">Velvet pile</h2>
-          <p>Soft, light and rich in colour.</p>
-          <h2 class="h3big">Made here</h2>
-          <p>Spun, woven and finished under one roof.</p>
-        </div>
-        <div class="h3block" data-in=".6" data-out="1.2">
-          <span class="h3label">The factory</span>
-          <h2 class="h3big">100 machines</h2>
-          <p>From eight in 1983 to one hundred today.</p>
-          <h2 class="h3big">500+ people</h2>
-          <p>Including 100 Saudi women on our lines.</p>
-          <h2 class="h3big">Step inside</h2>
-          <p>Keep scrolling to walk onto the factory floor.</p>
-        </div>
-      </div>
-      <p class="h3cap">Light carpet roll, Riyadh Velvet Factory</p>
-      <span class="h3cue"><i></i>Scroll</span>
-      <div class="h3fade" id="h3fade"></div>
+    <canvas id="roll" aria-hidden="true"></canvas>
+    <img class="h3fallback" src="assets/img/rug-noir.webp" alt="" aria-hidden="true">
+    <div class="h3shade" aria-hidden="true"></div>
+    <div class="h3copy">
+      <span class="h3ar" lang="ar" dir="rtl">مصنع الرياض المخملي</span>
+      <h1>Riyadh Velvet Factory</h1>
+      <p>The largest carpet factory in Saudi Arabia.</p>
+      <h2 class="h3big">Since 1983</h2>
+      <p>Founded in 1406 H with eight machines.</p>
+      <h2 class="h3big">1.4 m and 2 m</h2>
+      <p>Light carpet woven in two widths, in rolls.</p>
+      <h2 class="h3big">Riyadh</h2>
+      <p>Second Industrial City, Exit 15, New Al Kharj Road.</p>
     </div>
+    <p class="h3cap">Concept designs, woven texture study</p>
+    <a class="h3cue" href="#film"><i></i>Scroll</a>
   </section>
 
-  <!-- 1. Film: carpet → into the factory → to a machine -->
-  <section class="intro" id="intro" aria-label="Introduction">
-    <div class="stage">
-      <div class="layer film" id="film"><video id="v1" muted loop playsinline preload="none" poster="assets/img/floor-poster.webp" aria-hidden="true"><source data-src="assets/video/floor.mp4" type="video/mp4"></video></div>
-      <div class="layer machine" id="machine"><video id="v2" muted loop playsinline preload="none" poster="assets/img/machine-poster.webp" aria-hidden="true"><source data-src="assets/video/machine.mp4" type="video/mp4"></video></div>
-      <div class="layer shade" id="shade"></div>
-      <div class="layer vignette"></div>
-      <div class="cap" data-in=".12" data-out=".42"><span class="eyebrow">Second Industrial City, Riyadh</span><strong>Step inside the factory.</strong></div>
-      <div class="cap" data-in=".42" data-out=".58"><span class="eyebrow">1983 · 1406 H</span><strong>It began with eight machines.</strong></div>
-      <div class="cap" data-in=".62" data-out=".8"><span class="eyebrow">Today</span><strong>One hundred machines, one roof.</strong><p>We spin our threads, weave and finish every piece here in Riyadh.</p></div>
-      <div class="cap" data-in=".84" data-out="1.2"><span class="eyebrow">Keep scrolling</span><strong>RVF, in brief.</strong></div>
-      <div class="bar" aria-hidden="true"><b id="bar"></b></div>
+  <!-- 1. Factory film (normal section) -->
+  <section class="film2" id="film" aria-labelledby="film-h">
+    <video id="v1" muted loop playsinline preload="none" poster="assets/img/floor-poster.webp" aria-hidden="true"><source data-src="assets/video/floor.mp4" type="video/mp4"></video>
+    <div class="f2copy">
+      <span class="eyebrow">Second Industrial City, Riyadh</span>
+      <h2 id="film-h">Step inside the factory.</h2>
+      <p>It began with eight machines in 1983. Today one hundred machines spin, weave and finish every piece under one roof.</p>
     </div>
   </section>
 
@@ -436,7 +379,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
         <article class="jcard"><div class="slot" data-picture-slot>Add a photo</div><b>[Year]</b><h3>[Milestone]</h3><p>[For example, when RVF began spinning its own polypropylene threads.]</p></article>
         <article class="jcard"><figure><img src="assets/img/floor-poster.webp" alt="The RVF factory floor today" loading="lazy"></figure><b>Today</b><h3>The largest in Saudi Arabia</h3><p>100 machines and more than 500 people. The third largest carpet factory in the Middle East.</p></article>
       </div>
-      <div class="jbar" aria-hidden="true"><b id="jbar"></b></div>
+      <p class="jhint">Swipe or scroll sideways</p>
     </div>
   </section>
 
@@ -581,27 +524,12 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
   const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const prog = el => clamp(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight));
 
-  /* 1. Film. Nothing is enlarged more than ~1.3x, so photos and video stay sharp. */
-  const intro = $('intro'), film = $('film'), mach = $('machine');
-  const shade = $('shade'), bar = $('bar'), v1 = $('v1'), v2 = $('v2');
-  const caps = [...document.querySelectorAll('.cap')];
-  let loaded = false;
-  const load = () => { if (loaded) return; loaded = true; [v1, v2].forEach(v => { const s = v.querySelector('source'); s.src = s.dataset.src; v.load(); }); };
-  const run = (v, on) => on ? (v.paused && v.play().catch(() => {})) : (!v.paused && v.pause());
-  function filmFrame() {
-    const p = prog(intro); if (intro.getBoundingClientRect().top < innerHeight * 2) load();
-    const o = io(seg(p, 0, .2));
-    film.style.opacity = 1 - seg(p, .6, .68);
-    film.style.clipPath = `circle(${o * 80}% at 50% 50%)`;
-    film.style.transform = `scale(${1.18 - o * .18 + seg(p, .3, .66) * .12})`;
-    const m = io(seg(p, .58, .68));
-    mach.style.opacity = m; mach.style.transform = `scale(${1.12 - m * .12 + seg(p, .68, 1) * .08})`;
-    shade.style.opacity = seg(p, .82, 1) * .65;
-    run(v1, p > -.01 && p < .7 && intro.getBoundingClientRect().top < innerHeight); run(v2, p > .55 && p < 1);
-    caps.forEach(c => { const a = +c.dataset.in, b = +c.dataset.out; const t = seg(p, a, a + .05) * (1 - seg(p, b - .05, b));
-      c.style.opacity = t; c.style.transform = `translateY(${(1 - t) * 26}px)`; });
-    bar.style.transform = `scaleX(${p})`;
-  }
+  /* 1. Factory film plays only while on screen */
+  const v1 = $('v1');
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting) { const src = v1.querySelector('source'); if (!src.src) { src.src = src.dataset.src; v1.load(); } if (!reduce) v1.play().catch(() => {}); }
+    else v1.pause();
+  }, {rootMargin: '200px'}).observe(v1);
 
   /* 3. The key slides into the keyhole, turns, and the door opens */
   const ks = $('story'), key = $('thekey'), hole = $('keyhole'), door = $('door'), kcap = $('kcap');
@@ -617,19 +545,10 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
     door.style.clipPath = `circle(${io(seg(p, .55, .78)) * 150}% at 50% 50%)`;
   }
 
-  /* 4. Journey moves sideways */
-  const jr = $('journey'), track = $('track'), jbar = $('jbar'), wide = matchMedia('(min-width: 761px)');
-  function journeyFrame() {
-    if (!wide.matches) { track.style.transform = ''; return; }
-    const p = prog(jr), dist = Math.max(0, track.scrollWidth - innerWidth);
-    track.style.transform = `translate3d(${-dist * io(p)}px,0,0)`; jbar.style.transform = `scaleX(${p})`;
-  }
-
   let ticking = false;
-  const frame = () => { ticking = false; filmFrame(); keyFrame(); journeyFrame(); };
+  const frame = () => { ticking = false; keyFrame(); };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   if (!reduce) { addEventListener('scroll', req, {passive: true}); addEventListener('resize', req); frame(); }
-  else { load(); v2.play().catch(() => {}); }
 
   /* Numbers count up once */
   const cio = new IntersectionObserver(es => es.forEach(en => {
@@ -703,31 +622,12 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16
 })();
 </script>
 <script type="module">
-/* 3D hero: a light-carpet roll on black that turns and unrolls as you scroll. */
-const $ = id => document.getElementById(id);
-const hero = $('hero'), canvas = $('roll'), fade = $('h3fade'), idx = $('h3idx'), hbar = $('h3bar');
-const blocks = [...document.querySelectorAll('.h3block')];
+/* Hero: three upright carpet rolls on black, turning slowly, with a reflection on the floor. */
+const hero = document.getElementById('hero'), canvas = document.getElementById('roll');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const seg = (p, a, b) => clamp((p - a) / (b - a));
-const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const prog = () => clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight));
-
-/* text panels (work even without 3D) */
-function copyFrame(p) {
-  blocks.forEach((b, i) => { const on = p >= +b.dataset.in && p < +b.dataset.out; b.classList.toggle('on', on); if (on) idx.textContent = '0' + (i + 1); });
-  hbar.style.transform = `scaleY(${p})`;
-  fade.style.opacity = seg(p, .9, 1);
-}
-let cp = false;
-const copyReq = () => { if (!cp) { cp = true; requestAnimationFrame(() => { cp = false; copyFrame(prog()); }); } };
-addEventListener('scroll', copyReq, {passive: true}); copyFrame(prog());
-
 let THREE;
 try {
-  if (reduce) throw 0;
-  const test = document.createElement('canvas').getContext('webgl2');
-  if (!test) throw 0;
+  if (!document.createElement('canvas').getContext('webgl2')) throw 0;
   THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
 } catch (e) { document.documentElement.classList.add('no3d'); }
 
@@ -735,126 +635,122 @@ if (THREE) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(28, 1, .1, 100);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, .1, 100);
+  const loader = new THREE.TextureLoader(), aniso = renderer.capabilities.getMaxAnisotropy();
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-  /* carpet dimensions (scene units ≈ metres) */
-  const W = 2.0;                     // roll width (a 2 m light carpet)
-  const RUG = W * 1482 / 979;        // one pattern repeat along the length
-  const L = RUG * 3.2;               // strip length on the roll
-  const TH = .028, B = TH * 1.12, R0 = .07, N = 420;
+  const TH = .036, B = TH * 1.08, R0 = .08, N = 340;
+  const mBack = new THREE.MeshStandardMaterial({color: '#2b221d', roughness: 1, side: THREE.DoubleSide});
+  const mEdge = new THREE.MeshStandardMaterial({color: '#191312', roughness: .95, side: THREE.DoubleSide});
 
-  const tex = await new THREE.TextureLoader().loadAsync('assets/img/roll-tex.webp');
-  tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-
-  const mkStrip = (withUV) => {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 2 * 3), 3));
-    if (withUV) { const uv = new Float32Array(N * 2 * 2); for (let i = 0; i < N; i++) { const v = (i / (N - 1)) * L / RUG; uv.set([0, v, 1, v], i * 4); } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
-    const ix = []; for (let i = 0; i < N - 1; i++) { const a = i * 2; ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
-    g.setIndex(ix); return g;
-  };
-  const gTop = mkStrip(true), gBot = mkStrip(false), gE1 = mkStrip(false), gE2 = mkStrip(false);
-  const mTop = new THREE.MeshPhysicalMaterial({map: tex, roughness: .78, sheen: .7, sheenRoughness: .38, sheenColor: new THREE.Color('#b8604c'), side: THREE.DoubleSide});
-  const mBack = new THREE.MeshStandardMaterial({color: '#2a211c', roughness: 1, side: THREE.DoubleSide});
-  const mEdge = new THREE.MeshStandardMaterial({color: '#3b1410', roughness: .9, side: THREE.DoubleSide});
-  const rug = new THREE.Group();
-  [[gTop, mTop], [gBot, mBack], [gE1, mEdge], [gE2, mEdge]].forEach(([g, m]) => rug.add(new THREE.Mesh(g, m)));
-  scene.add(rug);
-
-  /* soft contact shadow */
-  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
-  const sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false}));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .001; rug.add(shadow);
-
-  /* light like a museum vitrine */
-  scene.add(new THREE.AmbientLight('#ffffff', .12));
-  const key = new THREE.SpotLight('#fff1e2', 90, 30, .5, .9, 1.6); key.position.set(-2.5, 6, 4); scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight('#c9d6ff', 1.1); rim.position.set(4, 3, -5); scene.add(rim);
-  const fill = new THREE.PointLight('#ff9b7a', 4, 12, 2); fill.position.set(3, .6, 3); scene.add(fill);
-
-  /* path of the carpet's centre line in the x/y plane; z is across the width */
-  const px = new Float32Array(N), py = new Float32Array(N), nx = new Float32Array(N), ny = new Float32Array(N), sArr = new Float32Array(N);
-  for (let i = 0; i < N; i++) sArr[i] = i / (N - 1) * L;
-  const bez = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
-
-  function build(sOut, time) {
-    const Lr = Math.max(L - sOut, .5);
-    const thetaOf = s => (-R0 + Math.sqrt(R0 * R0 + B * s / Math.PI)) * 2 * Math.PI / B;
-    const thEnd = thetaOf(Lr), Rout = R0 + B * thEnd / (2 * Math.PI), cy = Rout + TH / 2;
-    const phi0 = Math.PI / 2 - thEnd;                       // the loose end always leaves from the top
-    // tail: over the top of the roll, down to the floor, then flat
-    const D = Rout + 1.1, k = D * .55;
-    const E = [0, cy + Rout], F = [-D, TH / 2];
-    const bz = [], bl = [0]; const S = 60;
-    for (let j = 0; j <= S; j++) { const t = j / S; bz.push([bez(t, E[0], E[0] - k, F[0] + k, F[0]), bez(t, E[1], E[1], F[1], F[1])]); if (j) bl.push(bl[j - 1] + Math.hypot(bz[j][0] - bz[j - 1][0], bz[j][1] - bz[j - 1][1])); }
-    const bLen = bl[S];
-    for (let i = 0; i < N; i++) {
-      const s = L - sArr[i];                                // i = 0 is the free end
-      if (s <= Lr) {
-        const th = thetaOf(Lr - (Lr - s)), r = R0 + B * th / (2 * Math.PI), a = th + phi0;
-        px[i] = r * Math.cos(a); py[i] = cy + r * Math.sin(a);
-      } else {
-        const d = s - Lr;                                   // distance from the roll along the tail
-        if (d <= bLen) { let j = 1; while (j < S && bl[j] < d) j++; const f = (d - bl[j - 1]) / (bl[j] - bl[j - 1] || 1);
-          px[i] = bz[j - 1][0] + (bz[j][0] - bz[j - 1][0]) * f; py[i] = bz[j - 1][1] + (bz[j][1] - bz[j - 1][1]) * f; }
-        else { px[i] = F[0] - (d - bLen); py[i] = F[1]; }
+  function makeRoll({tex, W, turns, spin, phase}) {
+    const t = loader.load(tex); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso;
+    const RUG = W * 1.5, L = (() => { let s = 0, th = 0; while (th < turns * 2 * Math.PI) { s += (R0 + B * th / (2 * Math.PI)) * .02; th += .02; } return s + .5; })();
+    const strip = uv => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 6), 3));
+      if (uv) { const a = new Float32Array(N * 4); for (let i = 0; i < N; i++) { const v = i / (N - 1) * L / RUG; a.set([0, v, 1, v], i * 4); } g.setAttribute('uv', new THREE.BufferAttribute(a, 2)); }
+      const ix = []; for (let i = 0; i < N - 1; i++) { const k = i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } g.setIndex(ix); return g;
+    };
+    const gs = [strip(true), strip(false), strip(false), strip(false)];
+    const mats = [new THREE.MeshPhysicalMaterial({map: t, roughness: .8, sheen: .8, sheenRoughness: .35, sheenColor: new THREE.Color('#9a6a52'), side: THREE.DoubleSide}), mBack, mEdge, mEdge];
+    const inner = new THREE.Group(); gs.forEach((g, i) => inner.add(new THREE.Mesh(g, mats[i])));
+    inner.rotation.x = -Math.PI / 2;              // roll axis becomes vertical
+    const group = new THREE.Group(); group.add(inner);
+    const px = new Float32Array(N), py = new Float32Array(N), nx = new Float32Array(N), ny = new Float32Array(N);
+    const FLAP = .38;
+    function build(time) {
+      const Lr = L - FLAP, thOf = s => (-R0 + Math.sqrt(R0 * R0 + B * s / Math.PI)) * 2 * Math.PI / B;
+      const thEnd = thOf(Lr);
+      const curl = 2.2 + .5 * Math.sin(time * .5 + phase);        // the loose edge breathes slowly
+      for (let i = 0; i < N; i++) {
+        const s = i / (N - 1) * L;                                     // s = 0 at the core
+        if (s <= Lr) { const th = thOf(s), r = R0 + B * th / (2 * Math.PI); px[i] = r * Math.cos(th); py[i] = r * Math.sin(th); }
+        else {                                                         // flap peels away from the roll
+          const d = s - Lr, r = R0 + B * thEnd / (2 * Math.PI);
+          const a0 = thEnd + Math.PI / 2, a = a0 - curl * d * d / FLAP;
+          const ex = r * Math.cos(thEnd), ey = r * Math.sin(thEnd);
+          // integrate a gently turning tangent
+          const steps = 8; let x = ex, y = ey;
+          for (let k = 1; k <= steps; k++) { const dd = d * k / steps, aa = a0 - curl * dd * dd / FLAP; x += Math.cos(aa) * d / steps; y += Math.sin(aa) * d / steps; }
+          px[i] = x; py[i] = y;
+        }
       }
+      for (let i = 0; i < N; i++) { const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1); let tx = px[b] - px[a], ty = py[b] - py[a]; const l = Math.hypot(tx, ty) || 1; nx[i] = ty / l; ny[i] = -tx / l; }
+      const [top, bot, e1, e2] = gs.map(g => g.attributes.position.array);
+      for (let i = 0; i < N; i++) {
+        const s = i / (N - 1) * L, d = s - Lr;
+        const lift = d > 0 ? Math.pow(d / FLAP, 2) * (.1 + .04 * Math.sin(time * .7 + phase)) : 0;   // the top corner peels further
+        const ox = px[i] + nx[i] * TH / 2, oy = py[i] + ny[i] * TH / 2, ix = px[i] - nx[i] * TH / 2, iy = py[i] - ny[i] * TH / 2;
+        const lx = nx[i] * lift, ly = ny[i] * lift, o = i * 6;
+        top.set([ox, oy, 0, ox + lx, oy + ly, W], o); bot.set([ix, iy, 0, ix + lx, iy + ly, W], o);
+        e1.set([ox, oy, 0, ix, iy, 0], o); e2.set([ox + lx, oy + ly, W, ix + lx, iy + ly, W], o);
+      }
+      gs.forEach(g => { g.attributes.position.needsUpdate = true; g.computeVertexNormals(); });
+      gs.forEach(g => g.computeBoundingSphere());
     }
-    for (let i = 0; i < N; i++) {                           // normals: tangent turned 90°
-      const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1);
-      let tx = px[a] - px[b], ty = py[a] - py[b]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
-      nx[i] = ty; ny[i] = -tx;
-    }
-    const top = gTop.attributes.position.array, bot = gBot.attributes.position.array, e1 = gE1.attributes.position.array, e2 = gE2.attributes.position.array;
-    const flutter = .2 * (.8 + .2 * Math.sin(time * 1.4));
-    for (let i = 0; i < N; i++) {
-      const d = L - sArr[i] - Lr;                            // >0 on the tail
-      const lift = d > 0 ? Math.pow(clamp(1 - (sOut - d) / 1.1), 2) * flutter : 0;  // one corner of the free end lifts
-      const ox = px[i] + nx[i] * TH / 2, oy = py[i] + ny[i] * TH / 2, ix = px[i] - nx[i] * TH / 2, iy = py[i] - ny[i] * TH / 2;
-      const o = i * 6;
-      top.set([ox, oy, -W / 2, ox, oy + lift, W / 2], o);
-      bot.set([ix, iy, -W / 2, ix, iy + lift, W / 2], o);
-      e1.set([ox, oy, -W / 2, ix, iy, -W / 2], o);
-      e2.set([ox, oy + lift, W / 2, ix, iy + lift, W / 2], o);
-    }
-    [gTop, gBot, gE1, gE2].forEach(g => { g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); });
-    shadow.scale.set(Rout * 3.4 + .4, 1, W * 1.25); shadow.position.x = -.05;
-    return Rout;
+    build(0);
+    return {group, build, spin, phase};
   }
 
-  let mx = 0, my = 0;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+  // a 2 m roll in the middle, 1.4 m rolls either side (RVF's two widths)
+  const rolls = [
+    makeRoll({tex: 'assets/img/rug-ruby.webp', W: 1.4, turns: 9, spin: .11, phase: 1.3}),
+    makeRoll({tex: 'assets/img/rug-noir.webp', W: 2.0, turns: 10, spin: -.08, phase: 0}),
+    makeRoll({tex: 'assets/img/rug-emerald.webp', W: 1.4, turns: 9, spin: .095, phase: 2.6}),
+  ];
+  const stage = new THREE.Group(); scene.add(stage);
+  const spots = [[-1.2, .45], [0, -.2], [1.2, .4]];
+  rolls.forEach((r, i) => { r.group.position.set(spots[i][0], 0, spots[i][1]); stage.add(r.group); });
+
+  // reflection: the same rolls drawn upside-down under a dark glossy floor
+  const mirror = new THREE.Group(); mirror.scale.y = -1; scene.add(mirror);
+  rolls.forEach((r, i) => { const m = r.group.clone(true); m.position.copy(r.group.position); mirror.add(m); r.mirror = m; });
+  const fc = document.createElement('canvas'); fc.width = fc.height = 256;
+  const fx = fc.getContext('2d'), gr = fx.createRadialGradient(128, 128, 20, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(0,0,0,.72)'); gr.addColorStop(.55, 'rgba(0,0,0,.93)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); fx.fillStyle = gr; fx.fillRect(0, 0, 256, 256);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(fc), transparent: true}));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = .001; scene.add(floor);
+  const bc = document.createElement('canvas'); bc.width = bc.height = 256;
+  const bx = bc.getContext('2d'), bg = bx.createRadialGradient(128, 110, 0, 128, 110, 140);
+  bg.addColorStop(0, '#2a1d18'); bg.addColorStop(.6, '#0d0908'); bg.addColorStop(1, '#000'); bx.fillStyle = '#000'; bx.fillRect(0, 0, 256, 256); bx.fillStyle = bg; bx.fillRect(0, 0, 256, 256);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(bc)}));
+  back.position.set(1, 4.5, -4.5); scene.add(back);
+
+  // museum lighting: a slow spotlight sweep, warm fill, cool rim
+  scene.add(new THREE.AmbientLight('#ffffff', .16));
+  const key = new THREE.SpotLight('#fff0dc', 120, 25, .6, .8, 1.4); key.position.set(-.5, 6.5, 5); scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight('#cbd7ff', .9); rim.position.set(3, 3, -5); scene.add(rim);
+  const warm = new THREE.PointLight('#ff9a70', 6, 10, 2); warm.position.set(2.5, 1, 2.5); scene.add(warm);
+
   const narrow = matchMedia('(max-width: 760px)');
-  function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  }
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
+  let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
 
-  let visible = true, last = performance.now(), sm = 0;
+  let visible = true;
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) requestAnimationFrame(loop); });
+  let frame = 0;
   function loop(now) {
     if (!visible || document.hidden) return;
-    const t = now / 1000, p = prog();
-    sm += (p - sm) * Math.min(1, (now - last) / 120); last = now;   // smooth the scroll
-    const sOut = .55 + (L * .68) * io(seg(sm, .06, .82));
-    const Rout = build(sOut, t);
-    // the roll turns towards you, then the camera lowers onto the unrolled carpet
-    rug.rotation.y = -.95 + io(seg(sm, 0, .85)) * 1.25 + Math.sin(t * .25) * .04 + mx * .12;
-    rug.position.x = narrow.matches ? .35 : 1.15 - io(seg(sm, .2, .8)) * .6;
-    const dive = io(seg(sm, .78, 1));
-    const camD = (narrow.matches ? 10.5 : 7.2) - dive * 2.6;
-    camera.position.set(Math.sin(.35 + my * .05) * camD * .45, 1.9 + Rout - dive * .9 - my * .15, camD);
-    camera.lookAt(narrow.matches ? .35 : -.2, (narrow.matches ? -1.15 : .55) - dive * .3, 0);
+    const t = reduce ? 0 : now / 1000;
+    rolls.forEach((r, i) => {
+      r.group.rotation.y = r.phase + t * r.spin;                      // slow-motion turn
+      r.mirror.rotation.y = r.group.rotation.y;
+      if (frame % 2 === 0) r.build(t);                                // breathe the loose corner
+    });
+    key.target.position.set(Math.sin(t * .18) * 1.4, .8, 0);         // light drifts across the rolls
+    const n = narrow.matches;
+    stage.position.x = mirror.position.x = n ? 0 : 1.35;
+    const cx = (n ? 0 : 1.35) + mx * .35;
+    camera.position.set(cx + Math.sin(t * .07) * .25, (n ? 2.4 : 1.6) - my * .2, n ? 15.5 : 8.2);
+    camera.lookAt(n ? 0 : 1.35, n ? .05 : .9, 0);
     renderer.render(scene, camera);
-    requestAnimationFrame(loop);
+    frame++;
+    if (!reduce) requestAnimationFrame(loop);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) requestAnimationFrame(loop); });
   requestAnimationFrame(loop);
 }
 </script>
