@@ -395,6 +395,7 @@ dialog.overlay::backdrop{background:rgba(0,0,0,.9);backdrop-filter:blur(6px)}
   .scrolled nav{margin:0}
 }
 @media (max-width:900px){
+  .hero .hero-bg::after{background:linear-gradient(to top,var(--bg) 0%,rgba(0,0,0,.55) 24%,rgba(0,0,0,.22) 48%,transparent 64%),linear-gradient(to bottom,rgba(0,0,0,.38),transparent 18%)}
   .site-header{padding-block:14px}
   .bar{grid-template-columns:auto 1fr auto}
   .bar-start{display:none}
