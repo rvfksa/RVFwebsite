@@ -87,8 +87,8 @@ em,.hl{font-style:normal;color:var(--accent)}
 .bar-start{display:flex;gap:1.4rem;align-items:center}
 .bar-end{display:flex;justify-content:flex-end;align-items:center;gap:.8rem}
 .brand{display:block}
-.brand img{height:48px;width:auto;transition:height .35s var(--ease)}
-.scrolled .brand img{height:36px}
+.brand img{height:76px;width:auto;transition:height .35s var(--ease)}
+.scrolled .brand img{height:52px}
 .lang{font-size:.98rem;opacity:.9}
 .lang:hover{color:var(--accent)}
 .bar-end .txt{font-size:.98rem}
@@ -295,7 +295,7 @@ dialog.overlay::backdrop{background:rgba(0,0,0,.9);backdrop-filter:blur(6px)}
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid var(--line);padding-top:clamp(60px,8vw,100px)}
 .foot-top{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,60px)}
-.foot-top img{height:64px;width:auto}
+.foot-top img{height:86px;width:auto}
 .foot-top .tagline{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:500;margin:0;max-width:22ch;line-height:1.2}
 .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding-block:clamp(36px,4vw,50px);border-top:1px solid var(--line)}
 .foot-cols h4{margin:0 0 1rem;font-size:1rem;font-weight:500;color:var(--accent)}
@@ -323,7 +323,7 @@ dialog.overlay::backdrop{background:rgba(0,0,0,.9);backdrop-filter:blur(6px)}
   .bar{grid-template-columns:auto 1fr auto}
   .bar-start{display:none}
   .brand{grid-column:1}
-  .brand img{height:38px}
+  .brand img{height:48px}
   .bar-end{grid-column:3}
   .bar-end .txt,.bar-end .circ{display:none}
   .menu-btn{display:grid}
