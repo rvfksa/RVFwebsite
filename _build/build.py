@@ -43,9 +43,9 @@ IG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.
 
 # ---------- URLs per language ----------
 URL = {
-    "en": {"home": "/", "about": "/rvfstory/", "factory": "/factory/", "products": "/products/", "contact": "/contact-us/",
+    "en": {"home": "/", "about": "/rvfstory/", "factory": "/factory/", "products": "/products/", "contact": "/contact-us/", "services": "/services/", "gallery": "/gallery/", "careers": "/careers/",
            **{s: f"/products/{s}/" for s in SLUGS}},
-    "ar": {"home": "/home-ar/", "about": "/rvfstory-ar/", "factory": "/factory-ar/", "products": "/products-ar/", "contact": "/contact-us-ar/",
+    "ar": {"home": "/home-ar/", "about": "/rvfstory-ar/", "factory": "/factory-ar/", "products": "/products-ar/", "contact": "/contact-us-ar/", "services": "/services-ar/", "gallery": "/gallery-ar/", "careers": "/careers-ar/",
            **{s: f"/products-ar/{s}/" for s in SLUGS}},
 }
 
@@ -54,7 +54,7 @@ T = {
  "en": dict(
    dir="ltr", skip="Skip to content", menu="Menu", name="Riyadh Velvet Factory", wm1="Riyadh Velvet", wm2="Factory",
    other="العربية", other_lang="ar", other_label="عربي – Arabic",
-   nav=[("about", "About Us"), ("factory", "Our Factory"), ("products", "Products"), ("contact", "Contact Us")],
+   nav=[("about", "About Us"), ("factory", "Our Factory"), ("products", "Products"), ("services", "Services"), ("gallery", "Gallery"), ("careers", "Careers"), ("contact", "Contact Us")],
    contact="Contact", home="Home", careers="Careers", privacy="Privacy Policy", terms="Terms of Service",
    tagline="Colour, woven with faith. Made in Riyadh since 1983.",
    f_visit="Visit us", f_talk="Talk to us", f_explore="Explore", f_company="Company",
@@ -86,7 +86,7 @@ T = {
  "ar": dict(
    dir="rtl", skip="انتقل إلى المحتوى", menu="القائمة", name="مصنع الرياض المخملي", wm1="مصنع الرياض المخملي", wm2="Riyadh Velvet Factory",
    other="English", other_lang="en", other_label="English",
-   nav=[("about", "من نحن"), ("factory", "مصنعنا"), ("products", "منتجاتنا"), ("contact", "اتصل بنا")],
+   nav=[("about", "من نحن"), ("factory", "مصنعنا"), ("products", "منتجاتنا"), ("services", "خدماتنا"), ("gallery", "معرض الصور"), ("careers", "الوظائف"), ("contact", "اتصل بنا")],
    contact="تواصل", home="الرئيسية", careers="التوظيف", privacy="سياسة الخصوصية", terms="سياسة الاستخدام",
    tagline="ألوانٌ تُنسج بإيمان. صُنعت في الرياض منذ ١٩٨٣.",
    f_visit="زورونا", f_talk="تحدث إلينا", f_explore="استكشف", f_company="الشركة",
@@ -160,7 +160,7 @@ def header(L, active, other_href):
 <header class="site-header">
   <div class="wrap bar">
     <div class="bar-start"></div>
-    <a class="brand" href="{u['home']}" aria-label="{t['name']}"><img src="{I}rvf-key.svg" alt="" width="118" height="48"><span class="wm"><b>{t['wm1']}</b><small>{t['wm2']}</small></span></a>
+    <a class="brand" href="{u['home']}" aria-label="{t['name']}"><img src="{I}rvf-key.svg" alt="" width="118" height="48"><span class="wm"><b>{t['name']}</b></span></a>
     <div class="bar-end">
       <a class="link txt" href="{u['contact']}">{t['contact']}</a>
       <a class="circ" href="{u['contact']}" aria-label="{t['contact']}">{UP}</a>
@@ -182,7 +182,7 @@ def footer(L, other_href):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="foot-top">
-      <a class="brand" href="{u['home']}" aria-label="{t['name']}"><img src="{I}rvf-key.svg" alt="" width="118" height="48" loading="lazy"><span class="wm"><b>{t['wm1']}</b><small>{t['wm2']}</small></span></a>
+      <a class="brand" href="{u['home']}" aria-label="{t['name']}"><img src="{I}rvf-key.svg" alt="" width="118" height="48" loading="lazy"><span class="wm"><b>{t['name']}</b></span></a>
       <p class="tagline">{t['tagline']}</p>
       <div class="social">
         <a class="circ" href="https://twitter.com/rvfksa" aria-label="{t['x_label']}">{X_ICON}</a>
@@ -192,8 +192,8 @@ def footer(L, other_href):
     <div class="foot-cols">
       <div><h4>{t['f_visit']}</h4><address class="muted">{t['address']}</address><h4 class="sp">{t['f_talk']}</h4><ul><li><a href="mailto:info@rvf.sa">info@rvf.sa</a></li><li><a href="tel:+966112919191" dir="ltr">+966 11 291 9191</a></li><li>{t['hours']}</li></ul></div>
       <div><h4>{t['f_explore']}</h4><ul>{links}</ul></div>
-      <div><h4>{t['nav'][2][1]}</h4><ul>{prods}</ul></div>
-      <div><h4>{t['f_company']}</h4><ul><li><a href="mailto:info@rvf.sa?subject=Careers">{t['careers']}</a></li><li><a href="/privacy-policy/">{t['privacy']}</a></li><li><a href="/terms-of-service/">{t['terms']}</a></li><li><a href="{other_href}" lang="{t['other_lang']}">{t['other']}</a></li></ul></div>
+      <div><h4>{dict(t['nav'])['products']}</h4><ul>{prods}</ul></div>
+      <div><h4>{t['f_company']}</h4><ul><li><a href="{u['careers']}">{t['careers']}</a></li><li><a href="/privacy-policy/">{t['privacy']}</a></li><li><a href="/terms-of-service/">{t['terms']}</a></li><li><a href="{other_href}" lang="{t['other_lang']}">{t['other']}</a></li></ul></div>
     </div>
     <div class="copy"><p>© 2018–<span class="yr">2026</span> {t['rights']}</p><p>{t['woven']}</p></div>
   </div>
@@ -460,7 +460,7 @@ def about_page(L):
     t = T[L]; c = ABOUT[L]; u = URL[L]; o = URL[other_lang(L)]
     journey = "".join(f'<li class="reveal" style="--d:{i*0.06:.2f}s"><b class="glow-accent">{a}</b><div><h3>{h}</h3><p>{p}</p></div></li>' for i, (a, h, p) in enumerate(c["journey"]))
     body = f'''<main id="main">
-{page_hero(L, [(t['nav'][0][1], None)], c['h1'], c['lead'], I + 'page-about.webp')}
+{page_hero(L, [(dict(t['nav'])['about'], None)], c['h1'], c['lead'], I + 'page-about.webp')}
 <section class="intro"><div class="wrap"><p class="big reveal">{c['intro']}</p></div></section>
 {story_block(L)}
 {quote_block(L)}
@@ -501,7 +501,7 @@ def factory_page(L):
     t = T[L]; c = FACTORY[L]; u = URL[L]; o = URL[other_lang(L)]
     films = "".join(f'<button class="card film reveal" style="--d:{i*0.08:.2f}s" type="button" data-video="{v}" data-poster="{p}" aria-label="{n}"><img src="{p}" alt="" loading="lazy"><h3>{n}</h3><span class="link">{s}<span class="circ">{PLAY}</span></span></button>' for i, (n, s, v, p) in enumerate(c["films"]))
     body = f'''<main id="main">
-{page_hero(L, [(t['nav'][1][1], None)], c['h1'], c['lead'], I + 'page-factory.webp')}
+{page_hero(L, [(dict(t['nav'])['factory'], None)], c['h1'], c['lead'], I + 'page-factory.webp')}
 {numbers_block(L)}
 <section class="section approach">
   <div class="wrap">
@@ -533,7 +533,7 @@ PRODUCTS = {
 def products_page(L):
     t = T[L]; c = PRODUCTS[L]; u = URL[L]; o = URL[other_lang(L)]
     body = f'''<main id="main">
-{page_hero(L, [(t['nav'][2][1], None)], c['h1'], c['lead'], I + 'page-products.webp')}
+{page_hero(L, [(dict(t['nav'])['products'], None)], c['h1'], c['lead'], I + 'page-products.webp')}
 <section class="section"><div class="wrap">{products_grid(L)}</div></section>
 {marquee(L)}
 {cta_block(L)}
@@ -568,7 +568,7 @@ def product_page(L, slug):
     body = f'''<main id="main">
 <section class="product-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{u['home']}">{t['home']}</a><span aria-hidden="true">/</span><a href="{u['products']}">{t['nav'][2][1]}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{u['home']}">{t['home']}</a><span aria-hidden="true">/</span><a href="{u['products']}">{dict(t['nav'])['products']}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
     <div class="ph-grid">
       <button class="ph-img reveal" type="button" data-gallery='["{img}"]' data-title="{name}" aria-label="{name}"><img src="{img}" alt="{name}" fetchpriority="high"></button>
       <div class="ph-text reveal" style="--d:.1s">
@@ -608,7 +608,7 @@ CONTACT = {
 def contact_page(L):
     t = T[L]; c = CONTACT[L]; u = URL[L]; o = URL[other_lang(L)]
     body = f'''<main id="main">
-{page_hero(L, [(t['nav'][3][1], None)], c['h1'], c['lead'], I + 'page-contact.webp')}
+{page_hero(L, [(dict(t['nav'])['contact'], None)], c['h1'], c['lead'], I + 'page-contact.webp')}
 <section class="section" id="contact">
   <div class="wrap">
     {contact_block(L, SITE + u['contact'] + '?sent=1')}
@@ -617,6 +617,127 @@ def contact_page(L):
 </main>
 '''
     return head(L, "contact", c["title"], c["desc"], u["contact"], o["contact"]) + header(L, "contact", o["contact"]) + "\n" + body + footer(L, o["contact"])
+
+
+SERVICES = {
+ "en": dict(title="Services | Riyadh Velvet Factory", desc="Wholesale supply, custom designs and factory visits at Riyadh Velvet Factory in Riyadh.",
+   h1='Working <em>with us</em>', lead="Wholesale, custom designs or a factory visit. Here is how we can help.",
+   s_pill="What we offer", s_h='Three ways to <em>work together</em>',
+   items=[("Wholesale", "Prayer rugs, light carpet, upholsteries and polypropylene threads, supplied in wholesale quantities from our factory in Riyadh.", "Wholesale enquiry", PRODUCT_IMG["light-carpet"]),
+          ("Custom designs", "Have a design in mind? Talk to us about custom designs for your carpets and prayer rugs.", "Custom design enquiry", PRODUCT_IMG["prayer-rugs"]),
+          ("Factory visits", "See how we spin, weave and finish under one roof. Contact us to arrange a visit to our factory in Riyadh's Second Industrial City.", "Factory visit request", FLOOR_P)],
+   ask="Enquire"),
+ "ar": dict(title="خدماتنا | مصنع الرياض المخملي", desc="التوريد بالجملة والتصاميم الخاصة وزيارات المصنع في مصنع الرياض المخملي بالرياض.",
+   h1='اعمل <em>معنا</em>', lead="للطلبات بالجملة أو التصاميم الخاصة أو زيارة المصنع. هكذا يمكننا مساعدتك.",
+   s_pill="ماذا نقدّم", s_h='ثلاث طرق <em>للعمل معاً</em>',
+   items=[("البيع بالجملة", "سجاد الصلاة والسجاد الخفيف والأقمشة الشعبية وخيوط بولي بروبلين، نوردها بكميات الجملة من مصنعنا في الرياض.", "استفسار عن البيع بالجملة", PRODUCT_IMG["light-carpet"]),
+          ("التصاميم الخاصة", "لديك تصميم في ذهنك؟ تحدّث معنا عن التصاميم الخاصة لسجادك وسجاد الصلاة.", "استفسار عن تصميم خاص", PRODUCT_IMG["prayer-rugs"]),
+          ("زيارة المصنع", "شاهد كيف نغزل وننسج ونشطّب تحت سقف واحد. تواصل معنا لترتيب زيارة لمصنعنا في المدينة الصناعية الثانية بالرياض.", "طلب زيارة المصنع", FLOOR_P)],
+   ask="استفسر"),
+}
+
+
+def services_page(L):
+    t = T[L]; c = SERVICES[L]; u = URL[L]; o = URL[other_lang(L)]
+    items = "".join(f'''<article class="svc reveal"><div class="svc-img"><img src="{img}" alt="" loading="lazy"></div><div class="svc-text"><span class="n">0{i+1}</span><h3>{h}</h3><p>{p}</p><a class="link" href="{u['contact']}?subject={subj.replace(' ', '%20')}">{c['ask']}<span class="circ">{UP}</span></a></div></article>''' for i, (h, p, subj, img) in enumerate(c["items"]))
+    body = f'''<main id="main">
+{page_hero(L, [(dict(t['nav'])['services'], None)], c['h1'], c['lead'], I + 'page-products.webp')}
+<section class="section">
+  <div class="wrap">
+    <div class="head center reveal"><span class="pill">{c['s_pill']}</span><h2>{c['s_h']}</h2></div>
+    <div class="svcs">{items}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="prod-head reveal"><h2>{HOME[L]['prod_h']}</h2><p class="lead">{HOME[L]['prod_p']}</p></div>
+    {products_grid(L)}
+  </div>
+</section>
+{cta_block(L)}
+</main>
+'''
+    return head(L, "services", c["title"], c["desc"], u["services"], o["services"]) + header(L, "services", o["services"]) + "\n" + body + footer(L, o["services"])
+
+
+GALLERY = {
+ "en": dict(title="Gallery | Riyadh Velvet Factory", desc="Photos and films of Riyadh Velvet Factory: our products, machines and people.",
+   h1='Our factory <em>in pictures</em>', lead="Our products, our machines and our people. Tap a photo to enlarge it, or a film to play it.",
+   ph_pill="Photos", ph_h='Products', f_pill="Films", f_h='Inside the <em>factory</em>',
+   films=[("The factory floor", FLOOR_V, FLOOR_P), ("Our machines", MACH_V, MACH_P), ("Our people", EMP_V, EMP_P), ("Spinning", SPIN_V, SPIN_P), ("What does the key stand for?", KEY_V, KEY_P)]),
+ "ar": dict(title="معرض الصور | مصنع الرياض المخملي", desc="صور وأفلام من مصنع الرياض المخملي: منتجاتنا وآلاتنا وفريقنا.",
+   h1='مصنعنا <em>بالصور</em>', lead="منتجاتنا وآلاتنا وفريقنا. اضغط على الصورة لتكبيرها، أو على الفيلم لتشغيله.",
+   ph_pill="صور", ph_h='المنتجات', f_pill="أفلام", f_h='داخل <em>المصنع</em>',
+   films=[("أرض المصنع", FLOOR_V, FLOOR_P), ("آلاتنا", MACH_V, MACH_P), ("فريقنا", EMP_V, EMP_P), ("الغزل", SPIN_V, SPIN_P), ("ماذا يمثّل المفتاح؟", KEY_V, KEY_P)]),
+}
+
+
+def gallery_page(L):
+    t = T[L]; c = GALLERY[L]; u = URL[L]; o = URL[other_lang(L)]
+    imgs = [PRODUCT_IMG[k] for k, _, _ in t["products"]]
+    names = [n for _, n, _ in t["products"]]
+    gal = json.dumps(imgs).replace('"', "&quot;")
+    photos = "".join(f'<button class="g-item reveal" style="--d:{i*0.06:.2f}s" type="button" data-gallery="{gal}" data-start="{i}" data-title="{names[i]}" aria-label="{names[i]}"><img src="{src}" alt="{names[i]}" loading="lazy"><span class="cap">{names[i]}</span></button>' for i, src in enumerate(imgs))
+    films = "".join(f'<button class="card film reveal" style="--d:{i*0.06:.2f}s" type="button" data-video="{v}" data-poster="{p}"{" data-tall=1" if v == KEY_V else ""} aria-label="{n}"><img src="{p}" alt="" loading="lazy"><h3>{n}</h3><span class="link"><span class="circ">{PLAY}</span></span></button>' for i, (n, v, p) in enumerate(c["films"]))
+    body = f'''<main id="main">
+{page_hero(L, [(dict(t['nav'])['gallery'], None)], c['h1'], c['lead'], I + 'page-about.webp')}
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="pill">{c['ph_pill']}</span><h2>{c['ph_h']}</h2></div>
+    <div class="g-grid">{photos}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="pill">{c['f_pill']}</span><h2>{c['f_h']}</h2></div>
+    <div class="cards">{films}</div>
+  </div>
+</section>
+{cta_block(L)}
+</main>
+'''
+    return head(L, "gallery", c["title"], c["desc"], u["gallery"], o["gallery"]) + header(L, "gallery", o["gallery"]) + "\n" + body + footer(L, o["gallery"])
+
+
+CAREERS = {
+ "en": dict(title="Careers | Riyadh Velvet Factory", desc="Join the team at Riyadh Velvet Factory, the largest carpet factory in Saudi Arabia.",
+   h1='Grow <em>with us</em>', lead="Join more than 500 people at the largest carpet factory in Saudi Arabia.",
+   w_pill="Why RVF", w_h='A factory that feels <em>like home</em>',
+   why=[("500+", "colleagues", "More than 500 employees call this factory home."), ("100", "Saudi women", "100 Saudi women work on our production lines."), ('<span data-count="43" data-suffix="+" data-since="1983">43+</span>', "years", "Decades of know-how, passed on every day on the factory floor.")],
+   a_pill="How to apply", a_h='Send us <em>your CV</em>',
+   a_p='Email your CV to <a href="mailto:info@rvf.sa?subject=Careers">info@rvf.sa</a> with the subject “Careers”, and tell us which kind of work interests you. Our team will contact you if there is a suitable opening.',
+   a_btn="Email your CV"),
+ "ar": dict(title="الوظائف | مصنع الرياض المخملي", desc="انضم إلى فريق مصنع الرياض المخملي، أكبر مصنع للسجاد في المملكة العربية السعودية.",
+   h1='انمُ <em>معنا</em>', lead="انضم إلى أكثر من ٥٠٠ موظف في أكبر مصنع للسجاد في المملكة.",
+   w_pill="لماذا نحن", w_h='مصنع تشعر فيه <em>بأنك في بيتك</em>',
+   why=[("٥٠٠+", "زميل", "أكثر من ٥٠٠ موظف يعتبرون المصنع بيتهم."), ("١٠٠", "امرأة سعودية", "١٠٠ امرأة سعودية يعملن في خطوط الإنتاج."), ('<span data-count="43" data-suffix="+" data-since="1983">٤٣+</span>', "سنة", "عقود من الخبرة تنتقل كل يوم في أرض المصنع.")],
+   a_pill="طريقة التقديم", a_h='أرسل لنا <em>سيرتك الذاتية</em>',
+   a_p='أرسل سيرتك الذاتية إلى <a href="mailto:info@rvf.sa?subject=Careers">info@rvf.sa</a> بعنوان «التوظيف»، وأخبرنا بنوع العمل الذي يهمّك. سيتواصل معك فريقنا عند توفر فرصة مناسبة.',
+   a_btn="أرسل سيرتك الذاتية"),
+}
+
+
+def careers_page(L):
+    t = T[L]; c = CAREERS[L]; u = URL[L]; o = URL[other_lang(L)]
+    why = "".join(f'<div class="num reveal" style="--d:{i*0.08:.2f}s"><b>{a}</b><span><strong>{b}</strong><br>{p}</span></div>' for i, (a, b, p) in enumerate(c["why"]))
+    body = f'''<main id="main">
+{page_hero(L, [(dict(t['nav'])['careers'], None)], c['h1'], c['lead'], I + 'page-factory.webp')}
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><span class="pill">{c['w_pill']}</span><h2>{c['w_h']}</h2></div>
+    <div class="numbers three">{why}</div>
+  </div>
+</section>
+<section class="section split-media" style="padding-top:0">
+  <div class="wrap split">
+    <div class="reveal"><span class="pill">{c['a_pill']}</span><h2>{c['a_h']}</h2><p class="lead prose-links">{c['a_p']}</p><a class="btn" href="mailto:info@rvf.sa?subject=Careers">{c['a_btn']}</a></div>
+    <button class="media reveal" type="button" data-video="{EMP_V}" data-poster="{EMP_P}" aria-label="{dict(t['nav'])['careers']}"><img src="{EMP_P}" alt="" loading="lazy"><span class="circ lg">{PLAY}</span></button>
+  </div>
+</section>
+{cta_block(L)}
+</main>
+'''
+    return head(L, "careers", c["title"], c["desc"], u["careers"], o["careers"]) + header(L, "careers", o["careers"]) + "\n" + body + footer(L, o["careers"])
 
 
 # ---------- legal + 404 (English only) ----------
@@ -646,6 +767,9 @@ def main():
         write(u["factory"].strip("/") + "/index.html", factory_page(L))
         write(u["products"].strip("/") + "/index.html", products_page(L))
         write(u["contact"].strip("/") + "/index.html", contact_page(L))
+        write(u["services"].strip("/") + "/index.html", services_page(L))
+        write(u["gallery"].strip("/") + "/index.html", gallery_page(L))
+        write(u["careers"].strip("/") + "/index.html", careers_page(L))
         for s in SLUGS:
             write(u[s].strip("/") + "/index.html", product_page(L, s))
     # legal pages keep their own text; only the chrome is rebuilt
