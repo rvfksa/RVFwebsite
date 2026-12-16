@@ -110,6 +110,10 @@
   var rows=document.querySelectorAll('details.row-item');
   rows.forEach(function(d){d.addEventListener('toggle',function(){if(d.open) rows.forEach(function(o){if(o!==d) o.open=false;});});});
 
+  // prefill the contact form subject from ?subject=... (product "Enquire" buttons)
+  var sm=location.search.match(/[?&]subject=([^&]*)/), si=document.querySelector('.form input[name=subject]');
+  if(sm&&si){try{si.value=decodeURIComponent(sm[1].replace(/\+/g,' '));}catch(e){}}
+
   // contact form "thank you" message after redirect
   if(location.search.indexOf('sent=1')>-1){var s=document.querySelector('.sent'); if(s) s.hidden=false;}
 })();
