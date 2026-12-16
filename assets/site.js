@@ -100,7 +100,7 @@
         gd.querySelector('.g-prev').onclick=function(){if(i>0){i--;show();}};
         gd.querySelector('.g-next').onclick=function(){if(i<list.length-1){i++;show();}};
       }
-      list=JSON.parse(b.dataset.gallery); i=0; gd.querySelector('h2').textContent=b.dataset.title;
+      list=JSON.parse(b.dataset.gallery); i=+(b.dataset.start||0); gd.querySelector('h2').textContent=b.dataset.title;
       gd.setAttribute('aria-label',b.dataset.title); show(); gd.showModal();
     });
   });
