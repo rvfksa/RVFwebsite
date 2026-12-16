@@ -462,3 +462,4 @@ dialog.overlay::backdrop{background:rgba(0,0,0,.9);backdrop-filter:blur(6px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+.lang-ar .btn .arr{transform:scaleX(-1)}
