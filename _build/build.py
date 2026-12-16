@@ -10,7 +10,7 @@ import os, json
 SITE = "https://www.rvf.sa"
 I = "/assets/images/"
 V = "/assets/videos/"
-FAV = f'<link rel="icon" href="{I}favicon.svg" type="image/svg+xml">\n<link rel="icon" href="{I}favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="{I}favicon-180.png">'
+FAV = f'<link rel="icon" href="{I}favicon.svg?v=2" type="image/svg+xml">\n<link rel="icon" href="{I}favicon-32.png?v=2" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="{I}favicon-180.png?v=2">'
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Alexandria:wght@400;500;600;700&display=swap" rel="stylesheet">'
 OG_IMG = SITE + I + "hero-carpets.jpg"
 VERIFY = '<meta name="google-site-verification" content="kWxwWIBPkTmp_INHniXXtmmCd2P0RB9ZkoxQPCTirZA">'
