@@ -17,11 +17,13 @@ VERIFY = '<meta name="google-site-verification" content="kWxwWIBPkTmp_INHniXXtmm
 KEYWORDS = "riyadh velvet factory, carpet, prayer rug, upholstery, carpets, polypropylene, factory, middle east, saudi arabia, riyadh, rvf, مصنع الرياض المخملي, سجاد صلاة, سجاد خفيف"
 
 # ---------- media ----------
-FLOOR_P = I + "df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg"
-FLOOR_V = V + "df22b5_dc841ec9247445a78a75d23c09153128.mp4"
+HALL_P = I + "still-people-hall.jpg"
+SPIN_STILL = I + "still-spinning.jpg"
+LOOMS_P = I + "still-looms.jpg"
+SPOOLS_P = I + "still-spools.jpg"
 SPIN_P = I + "df22b5_d9a7fc6f92a448ae9f3e040a54af9975f000-4b13fd7e.jpg"
 SPIN_V = V + "df22b5_d9a7fc6f92a448ae9f3e040a54af9975.mp4"
-MACH_P, MACH_V = I + "poster-machines.jpg", V + "machines.mp4"
+MACH_P, MACH_V = LOOMS_P, V + "machines.mp4"
 EMP_P, EMP_V = I + "poster-employees.jpg", V + "employees.mp4"
 KEY_P, KEY_V = I + "poster-key.jpg", V + "key.mp4"
 PRODUCT_IMG = {
@@ -77,7 +79,7 @@ T = {
    story_p1='Our father always said: <strong>prayer is a key to heaven.</strong> There started our journey, and the key became our logo.',
    story_p2='It all began with the prayer rugs in 1983 (1406 H). The same belief is woven into everything we make today.',
    key_film="Watch the key film", key_label="Play: what does the key stand for?",
-   over="Over", exp_h="years of combined experience", exp_p="We have the know-how you need.", floor="Watch the factory floor",
+   over="Over", exp_h="years of combined experience", exp_p="We have the know-how you need.", floor="Watch our machines",
    k=("Address", "Email", "Phone", "Hours"),
    form_h="Enquiries / Feedback", sent="Thank you for contacting RVF. Our customer support will contact you soon.",
    f=("Name", "Email", "Phone (optional)", "Subject", "Message", "Submit enquiry"),
@@ -109,7 +111,7 @@ T = {
    story_p1='لطالما قال والدنا: <strong>الصلاة مفتاح الجنة.</strong> من هنا بدأت مسيرتنا، وأصبح المفتاح شعارنا.',
    story_p2='بدأ كل شيء بسجادة الصلاة عام ١٩٨٣ (١٤٠٦هـ)، وما زال هذا الإيمان منسوجاً في كل ما نصنعه اليوم.',
    key_film="شاهد فيلم المفتاح", key_label="تشغيل: ماذا يمثّل المفتاح؟",
-   over="أكثر من", exp_h="سنة من الحصاد والخبرة", exp_p="نحن نفهم ما تحتاجه.", floor="شاهد أرض المصنع",
+   over="أكثر من", exp_h="سنة من الحصاد والخبرة", exp_p="نحن نفهم ما تحتاجه.", floor="شاهد آلاتنا",
    k=("العنوان", "البريد", "الهاتف", "ساعات العمل"),
    form_h="الاستفسارات / الملاحظات", sent="شكراً لتواصلك مع مصنع الرياض المخملي. سيتواصل معك فريق خدمة العملاء قريباً.",
    f=("الاسم", "البريد الإلكتروني", "رقم الجوال (اختياري)", "الموضوع", "الرسالة", "إرسال الاستفسار"),
@@ -243,7 +245,7 @@ def story_block(L, sid="story"):
       <p>{t['story_p2']}</p>
       <button class="link" type="button" data-video="{KEY_V}" data-poster="{KEY_P}" data-tall="1">{t['key_film']}<span class="circ">{UP}</span></button>
     </div>
-    <div class="pic-b reveal" style="--d:.15s"><img src="{FLOOR_P}" alt="" loading="lazy"></div>
+    <div class="pic-b reveal" style="--d:.15s"><img src="{HALL_P}" alt="" loading="lazy"></div>
   </div>
 </section>'''
 
@@ -274,13 +276,13 @@ def quote_block(L):
 def exp_block(L):
     t = T[L]
     return f'''<section class="exp">
-  <video autoplay muted loop playsinline poster="{FLOOR_P}" aria-hidden="true"><source src="{FLOOR_V}" type="video/mp4"></video>
+  <video autoplay muted loop playsinline poster="{SPIN_STILL}" aria-hidden="true"><source src="{SPIN_V}" type="video/mp4"></video>
   <div class="reveal">
     <span class="over">{t['over']}</span>
     <span class="big glow-accent"><span data-count="43" data-since="1983">{'٤٣' if L == 'ar' else '43'}</span></span>
     <h2>{t['exp_h']}</h2>
     <p>{t['exp_p']}</p>
-    <button class="btn ghost" type="button" data-video="{FLOOR_V}" data-poster="{FLOOR_P}">{t['floor']}</button>
+    <button class="btn ghost" type="button" data-video="{MACH_V}" data-poster="{MACH_P}">{t['floor']}</button>
   </div>
 </section>'''
 
@@ -342,7 +344,7 @@ HOME = {
    hero_p="The largest carpet factory in Saudi Arabia. Prayer rugs, light carpet, upholsteries and polypropylene threads, made in Riyadh since 1983.",
    explore_products="Explore products",
    intro='Since 1983, <b>Riyadh Velvet Factory</b> has grown from 8 machines into the largest carpet factory in Saudi Arabia, and the 3rd largest in the Middle East.',
-   cards=[("About Us", "about", PRODUCT_IMG["prayer-rugs"]), ("Our Factory", "factory", FLOOR_P), ("Our Products", "products", PRODUCT_IMG["light-carpet"])],
+   cards=[("About Us", "about", PRODUCT_IMG["prayer-rugs"]), ("Our Factory", "factory", SPIN_STILL), ("Our Products", "products", PRODUCT_IMG["light-carpet"])],
    fac_pill="Inside the factory", fac_h='From thread to carpet, <em>under one roof</em>',
    fac_p="We started in 1983 with 8 manufacturing machines. Today we spin, weave and finish under one roof in Riyadh.",
    prod_pill="Our products", prod_h='Colour you can <em>feel</em>',
@@ -355,7 +357,7 @@ HOME = {
    hero_p="أكبر مصنع للسجاد في المملكة العربية السعودية. سجاد الصلاة والسجاد الخفيف والأقمشة الشعبية وخيوط بولي بروبلين، صُنعت في الرياض منذ ١٩٨٣.",
    explore_products="تصفّح منتجاتنا",
    intro='منذ عام ١٩٨٣، نما <b>مصنع الرياض المخملي</b> من ثماني آلات ليصبح أكبر مصنع للسجاد في المملكة، والثالث على مستوى الشرق الأوسط.',
-   cards=[("من نحن", "about", PRODUCT_IMG["prayer-rugs"]), ("مصنعنا", "factory", FLOOR_P), ("منتجاتنا", "products", PRODUCT_IMG["light-carpet"])],
+   cards=[("من نحن", "about", PRODUCT_IMG["prayer-rugs"]), ("مصنعنا", "factory", SPIN_STILL), ("منتجاتنا", "products", PRODUCT_IMG["light-carpet"])],
    fac_pill="داخل المصنع", fac_h='من الخيط إلى السجادة، <em>تحت سقف واحد</em>',
    fac_p="بدأنا عام ١٩٨٣ بثماني آلات تصنيع. واليوم نغزل وننسج ونشطّب تحت سقف واحد في الرياض.",
    prod_pill="منتجاتنا", prod_h='ألوان <em>تلمسها</em>',
@@ -380,10 +382,6 @@ def home_page(L):
         <span class="core"><img src="{I}rvf-key.svg" alt="" width="60" height="25"></span>
       </div>
       <h1 class="glow"><span>{c['h1a']}</span> <span class="l2">{c['h1b']}</span><a class="circ scroll-cue" href="#about" aria-label="{c['scroll']}">{DOWN}</a></h1>
-    </div>
-    <div class="hero-side">
-      <p>{c['hero_p']}</p>
-      <a class="link" href="{u['products']}">{c['explore_products']}<span class="circ">{UP}</span></a>
     </div>
   </div>
 </section>
@@ -625,14 +623,14 @@ SERVICES = {
    s_pill="What we offer", s_h='Three ways to <em>work together</em>',
    items=[("Wholesale", "Prayer rugs, light carpet, upholsteries and polypropylene threads, supplied in wholesale quantities from our factory in Riyadh.", "Wholesale enquiry", PRODUCT_IMG["light-carpet"]),
           ("Custom designs", "Have a design in mind? Talk to us about custom designs for your carpets and prayer rugs.", "Custom design enquiry", PRODUCT_IMG["prayer-rugs"]),
-          ("Factory visits", "See how we spin, weave and finish under one roof. Contact us to arrange a visit to our factory in Riyadh's Second Industrial City.", "Factory visit request", FLOOR_P)],
+          ("Factory visits", "See how we spin, weave and finish under one roof. Contact us to arrange a visit to our factory in Riyadh's Second Industrial City.", "Factory visit request", HALL_P)],
    ask="Enquire"),
  "ar": dict(title="خدماتنا | مصنع الرياض المخملي", desc="التوريد بالجملة والتصاميم الخاصة وزيارات المصنع في مصنع الرياض المخملي بالرياض.",
    h1='اعمل <em>معنا</em>', lead="للطلبات بالجملة أو التصاميم الخاصة أو زيارة المصنع. هكذا يمكننا مساعدتك.",
    s_pill="ماذا نقدّم", s_h='ثلاث طرق <em>للعمل معاً</em>',
    items=[("البيع بالجملة", "سجاد الصلاة والسجاد الخفيف والأقمشة الشعبية وخيوط بولي بروبلين، نوردها بكميات الجملة من مصنعنا في الرياض.", "استفسار عن البيع بالجملة", PRODUCT_IMG["light-carpet"]),
           ("التصاميم الخاصة", "لديك تصميم في ذهنك؟ تحدّث معنا عن التصاميم الخاصة لسجادك وسجاد الصلاة.", "استفسار عن تصميم خاص", PRODUCT_IMG["prayer-rugs"]),
-          ("زيارة المصنع", "شاهد كيف نغزل وننسج ونشطّب تحت سقف واحد. تواصل معنا لترتيب زيارة لمصنعنا في المدينة الصناعية الثانية بالرياض.", "طلب زيارة المصنع", FLOOR_P)],
+          ("زيارة المصنع", "شاهد كيف نغزل وننسج ونشطّب تحت سقف واحد. تواصل معنا لترتيب زيارة لمصنعنا في المدينة الصناعية الثانية بالرياض.", "طلب زيارة المصنع", HALL_P)],
    ask="استفسر"),
 }
 
@@ -663,19 +661,19 @@ def services_page(L):
 GALLERY = {
  "en": dict(title="Gallery | Riyadh Velvet Factory", desc="Photos and films of Riyadh Velvet Factory: our products, machines and people.",
    h1='Our factory <em>in pictures</em>', lead="Our products, our machines and our people. Tap a photo to enlarge it, or a film to play it.",
-   ph_pill="Photos", ph_h='Products', f_pill="Films", f_h='Inside the <em>factory</em>',
-   films=[("The factory floor", FLOOR_V, FLOOR_P), ("Our machines", MACH_V, MACH_P), ("Our people", EMP_V, EMP_P), ("Spinning", SPIN_V, SPIN_P), ("What does the key stand for?", KEY_V, KEY_P)]),
+   ph_pill="Photos", ph_h='Products and <em>factory</em>', f_pill="Films", f_h='Inside the <em>factory</em>',
+   films=[("Our machines", MACH_V, MACH_P), ("Our people", EMP_V, EMP_P), ("Spinning", SPIN_V, SPIN_P), ("What does the key stand for?", KEY_V, KEY_P)]),
  "ar": dict(title="معرض الصور | مصنع الرياض المخملي", desc="صور وأفلام من مصنع الرياض المخملي: منتجاتنا وآلاتنا وفريقنا.",
    h1='مصنعنا <em>بالصور</em>', lead="منتجاتنا وآلاتنا وفريقنا. اضغط على الصورة لتكبيرها، أو على الفيلم لتشغيله.",
-   ph_pill="صور", ph_h='المنتجات', f_pill="أفلام", f_h='داخل <em>المصنع</em>',
-   films=[("أرض المصنع", FLOOR_V, FLOOR_P), ("آلاتنا", MACH_V, MACH_P), ("فريقنا", EMP_V, EMP_P), ("الغزل", SPIN_V, SPIN_P), ("ماذا يمثّل المفتاح؟", KEY_V, KEY_P)]),
+   ph_pill="صور", ph_h='المنتجات <em>والمصنع</em>', f_pill="أفلام", f_h='داخل <em>المصنع</em>',
+   films=[("آلاتنا", MACH_V, MACH_P), ("فريقنا", EMP_V, EMP_P), ("الغزل", SPIN_V, SPIN_P), ("ماذا يمثّل المفتاح؟", KEY_V, KEY_P)]),
 }
 
 
 def gallery_page(L):
     t = T[L]; c = GALLERY[L]; u = URL[L]; o = URL[other_lang(L)]
-    imgs = [PRODUCT_IMG[k] for k, _, _ in t["products"]]
-    names = [n for _, n, _ in t["products"]]
+    imgs = [PRODUCT_IMG[k] for k, _, _ in t["products"]] + [LOOMS_P, SPOOLS_P, SPIN_STILL, HALL_P]
+    names = [n for _, n, _ in t["products"]] + [r[0] for r in t["rows"]][1:2] + [r[0] for r in t["rows"]][0:1] * 2 + [r[0] for r in t["rows"]][2:3]
     gal = json.dumps(imgs).replace('"', "&quot;")
     photos = "".join(f'<button class="g-item reveal" style="--d:{i*0.06:.2f}s" type="button" data-gallery="{gal}" data-start="{i}" data-title="{names[i]}" aria-label="{names[i]}"><img src="{src}" alt="{names[i]}" loading="lazy"><span class="cap">{names[i]}</span></button>' for i, src in enumerate(imgs))
     films = "".join(f'<button class="card film reveal" style="--d:{i*0.06:.2f}s" type="button" data-video="{v}" data-poster="{p}"{" data-tall=1" if v == KEY_V else ""} aria-label="{n}"><img src="{p}" alt="" loading="lazy"><h3>{n}</h3><span class="link"><span class="circ">{PLAY}</span></span></button>' for i, (n, v, p) in enumerate(c["films"]))

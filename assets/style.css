@@ -5,14 +5,14 @@
      --primary   : page background
      --secondary : the single accent (highlight words, circles, pills, top bar)
    Presets:
-     Saffron gold (default) --primary:#050505  --secondary:#f2c14e
+     Bright gold (default)  --primary:#000000  --secondary:#ffd21f
      Velvet red             --primary:#060404  --secondary:#e0574b
      Saudi green            --primary:#040605  --secondary:#3fbf7f
    Hero photo: assets/images/hero-carpets-*.webp / hero-carpets.jpg
    ========================================================================== */
 :root{
-  --primary:#050505;
-  --secondary:#f2c14e;
+  --primary:#000000;
+  --secondary:#ffd21f;
 
   --bg:var(--primary);
   --surface:color-mix(in oklab,var(--primary) 90%,#fff);
@@ -119,7 +119,7 @@ section{position:relative}
 .section{padding-block:clamp(80px,11vw,150px)}
 
 /* ---------- hero ---------- */
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-block:150px clamp(60px,9vh,110px);overflow:hidden;isolation:isolate}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-block:150px clamp(70px,12vh,140px);overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-1}
 .hero-bg picture,.hero-bg img{width:100%;height:100%;object-fit:cover}
 .hero-bg img{animation:heroIn 2.4s var(--ease) both}
@@ -128,7 +128,7 @@ section{position:relative}
   linear-gradient(to top,var(--bg) 0%,rgba(0,0,0,.4) 16%,rgba(0,0,0,.12) 34%,transparent 48%),
   linear-gradient(to bottom,rgba(0,0,0,.38),transparent 24%)}
 .hero h1,.hero-side,.page-hero h1,.page-hero .lead,.crumbs{text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero-inner{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem}
+.hero-inner{display:block}
 .badge{position:relative;width:140px;height:140px;border-radius:50%;background:#000;display:grid;place-items:center;margin-bottom:2rem}
 .badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
 .badge svg.ring text{fill:#fff;font:500 11.5px var(--font);letter-spacing:2.6px;text-transform:uppercase}
@@ -136,7 +136,7 @@ section{position:relative}
 .badge .core{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
 .badge .core img{width:60px;filter:brightness(0)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero h1{margin:0;line-height:1}
+.hero h1{margin:0;line-height:1.02;font-size:clamp(2.7rem,5vw,6.2rem);font-weight:700;letter-spacing:-.025em}
 .hero h1 span{display:block}
 .hero h1 .l2{color:var(--accent);display:inline}
 .lang-ar .hero h1{line-height:1.3}
@@ -145,6 +145,14 @@ section{position:relative}
 @keyframes bob{50%{transform:translateY(4px)}}
 .hero-side{max-width:400px;padding-bottom:.6rem}
 .hero-side p{color:#e9e6df;font-size:1.08rem;margin-bottom:1.6rem}
+
+/* ---------- abstract brand mark (giant faint key) ---------- */
+.intro,.cta-band,.approach{overflow:hidden;isolation:isolate}
+.intro::before,.cta-band::before,.approach::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:url(/assets/images/rvf-key.svg) no-repeat center/contain;opacity:.045;width:min(1100px,120vw);aspect-ratio:397/162}
+.intro::before{top:-40px;inset-inline-end:-260px;transform:rotate(-12deg)}
+.approach::before{bottom:8%;inset-inline-start:-320px;transform:rotate(14deg)}
+.cta-band::before{top:50%;left:50%;transform:translate(-50%,-50%);opacity:.05}
+.intro::after,.approach::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset-inline-end:var(--gutter);top:0;width:1px;height:120px;background:linear-gradient(var(--accent),transparent)}
 
 /* ---------- intro + explore cards ---------- */
 .intro{padding-top:clamp(40px,6vw,80px)}
