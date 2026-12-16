@@ -217,7 +217,7 @@ section{position:relative}
 .marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .marquee span{font-size:clamp(2.6rem,6vw,5.4rem);font-weight:600;white-space:nowrap;padding-inline:.45em;line-height:1.2}
-.marquee span.o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
+.marquee span.o{color:color-mix(in oklab,var(--text) 34%,var(--primary))}
 .marquee i{font-style:normal;color:var(--accent);font-size:clamp(1.6rem,3vw,2.6rem);align-self:center}
 .lang-ar .marquee span{font-family:var(--font-ar)}
 @keyframes marq{to{transform:translateX(-50%)}}
