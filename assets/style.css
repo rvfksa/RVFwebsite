@@ -310,3 +310,7 @@ dialog.overlay::backdrop{background:color-mix(in oklab,var(--primary) 92%,transp
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* premium carpet hero: picture wrapper + soft gold glow over the grade */
+.hero-bg picture{display:block;width:100%;height:100%}
+.hero-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 70% 30%,rgba(207,168,106,.10),transparent 60%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.35) 100%)}
