@@ -19,22 +19,24 @@
 <link rel="icon" type="image/png" href="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
-<meta name="theme-color" content="#0e0d0c">
+<meta name="theme-color" content="#050505">
 </head>
 <body class="lang-ar">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="#home"><img src="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png" alt="" width="54" height="22"><span>مصنع الرياض المخملي</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span></button>
+    <div class="bar-start"><a class="lang" href="../" lang="en">English</a></div>
+    <a class="brand" href="#home" aria-label="مصنع الرياض المخملي"><img src="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png" alt="مصنع الرياض المخملي" width="116" height="48"></a>
+    <div class="bar-end">
+      <a class="link txt" href="#contact">تواصل معنا</a>
+      <a class="circ" href="#contact" aria-label="تواصل معنا"><svg viewBox="0 0 24 24" aria-hidden="true" class="ar-flip"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span></button>
+    </div>
     <nav id="nav" aria-label="Main">
-      <ul><li><a href="#story">قصتنا</a></li><li><a href="#factory">المصنع</a></li><li><a href="#products">منتجاتنا</a></li><li><a href="#contact">اتصل بنا</a></li></ul>
-      <div class="nav-end">
-        <a class="lang" href="../" lang="en">English</a>
-        <a class="btn nav-cta" href="#contact">تواصل معنا</a>
-      </div>
+      <ul><li><a href="#about">من نحن</a></li><li><a href="#story">قصتنا</a></li><li><a href="#factory">المصنع</a></li><li><a href="#products">منتجاتنا</a></li><li><a href="#contact">اتصل بنا</a></li></ul>
+      <div class="nav-extra"><a class="btn" href="#contact">تواصل معنا</a><a class="btn ghost" href="../" lang="en">English</a></div>
     </nav>
   </div>
 </header>
@@ -43,86 +45,74 @@
   <div class="hero-bg"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="../assets/images/hero-carpets-mobile.webp" type="image/webp"><source srcset="../assets/images/hero-carpets-1600.webp 1600w, ../assets/images/hero-carpets-2400.webp 2400w" sizes="100vw" type="image/webp"><img src="../assets/images/hero-carpets.jpg" alt="" fetchpriority="high" width="2400" height="1350"></picture></div>
   <div class="wrap hero-inner">
     <div>
-      <img class="hero-logo" src="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png" alt="مصنع الرياض المخملي" width="596" height="247">
-      <h1>ألوانٌ تُنسج <em>بإيمان</em></h1>
+      <div class="badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 140 140"><defs><path id="ring-ar" d="M70,70 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/></defs><text direction="ltr"><textPath href="#ring-ar">مصنع الرياض المخملي • منذ ١٩٨٣ • صُنع في الرياض • </textPath></text></svg>
+        <span class="core"><img src="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png" alt="" width="60" height="25"></span>
+      </div>
+      <h1><span>ألوانٌ تُنسج</span> <span class="l2">بإيمان</span><a class="circ scroll-cue" href="#about" aria-label="انتقل للأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></h1>
     </div>
     <div class="hero-side">
       <p>أكبر مصنع للسجاد في المملكة العربية السعودية. سجاد الصلاة والسجاد الخفيف والأقمشة الشعبية وخيوط بولي بروبلين، صُنعت في الرياض منذ ١٩٨٣.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#products">تصفّح منتجاتنا</a>
-        <button class="play-label" type="button" data-video="../assets/videos/df22b5_dc841ec9247445a78a75d23c09153128.mp4" data-poster="../assets/images/df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg" aria-label="شاهد الفيديو"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>شاهد الفيديو</button>
-      </div>
+      <a class="link" href="#products">تصفّح منتجاتنا<span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true" class="ar-flip"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
     </div>
   </div>
 </section>
 
-<section class="orbit-sec" id="about">
+<section class="intro" id="about">
   <div class="wrap">
-    <div class="orbit reveal">
-      <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
-      <div class="orbit-center"><h2>أكبر مصنع للسجاد في <em>المملكة</em></h2></div>
-      <div class="chips">
-        <div class="chip" style="top:6%;inset-inline-start:33%;--fd:0s"><b>منذ ١٩٨٣</b>١٤٠٦هـ — حيث بدأ كل شيء</div>
-        <div class="chip" style="top:27%;inset-inline-start:0%;--fd:-2s"><b>٨ آلات</b>يوم انطلقنا</div>
-        <div class="chip" style="top:22%;inset-inline-start:72%;--fd:-4s"><b>١٠٠ آلة</b>نشغّلها اليوم</div>
-        <div class="chip" style="top:68%;inset-inline-start:3%;--fd:-1s"><b>أكثر من ٥٠٠ موظف</b>يعتبرون المصنع بيتهم</div>
-        <div class="chip" style="top:70%;inset-inline-start:68%;--fd:-3s"><b>١٠٠ امرأة سعودية</b>يعملن في خطوط الإنتاج</div>
-        <div class="chip" style="top:87%;inset-inline-start:34%;--fd:-5s"><b>الثالث في الشرق الأوسط</b>أكبر مصنع للسجاد</div>
-      </div>
+    <p class="big reveal">منذ عام ١٩٨٣، نما <b>مصنع الرياض المخملي</b> من ثماني آلات ليصبح أكبر مصنع للسجاد في المملكة، والثالث على مستوى الشرق الأوسط.</p>
+    <div class="cards"><a class="card reveal" style="--d:0.00s" href="#story"><img src="../assets/images/162484_94f44dfc968f40a18a8d305930540478mv2-1458a45f.jpg" alt="" loading="lazy"><h3>قصتنا</h3><span class="link">استكشف<span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true" class="ar-flip"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span></a><a class="card reveal" style="--d:0.08s" href="#factory"><img src="../assets/images/df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg" alt="" loading="lazy"><h3>داخل المصنع</h3><span class="link">استكشف<span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true" class="ar-flip"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span></a><a class="card reveal" style="--d:0.16s" href="#products"><img src="../assets/images/162484_7d0dfb7a624e42e8a11115da55d88875mv2-92143631.jpg" alt="" loading="lazy"><h3>منتجاتنا</h3><span class="link">استكشف<span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true" class="ar-flip"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span></a></div>
+  </div>
+</section>
+
+<section class="section approach" id="factory">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="pill">داخل المصنع</span>
+      <h2>من الخيط إلى السجادة، <em>تحت سقف واحد</em></h2>
+      <p class="lead">بدأنا عام ١٩٨٣ بثماني آلات تصنيع. واليوم نغزل وننسج ونشطّب تحت سقف واحد في الرياض.</p>
     </div>
+    <div class="rows reveal"><details class="row-item" open name="steps"><summary><span class="t"><span class="n">01</span><h3>الغزل</h3></span><svg class="arr" viewBox="0 0 76 24" aria-hidden="true"><path d="M0 12h74M63 1l11 11-11 11"/></svg></summary><div class="row-body"><p>نغزل خيوط بولي بروبلين في مصنعنا، لنتحكم في اللون والجودة من أول خيط.</p><button class="media" type="button" data-video="../assets/videos/df22b5_d9a7fc6f92a448ae9f3e040a54af9975.mp4" data-poster="../assets/images/df22b5_d9a7fc6f92a448ae9f3e040a54af9975f000-4b13fd7e.jpg" aria-label="شاهد: الغزل"><img src="../assets/images/df22b5_d9a7fc6f92a448ae9f3e040a54af9975f000-4b13fd7e.jpg" alt="" loading="lazy"><span class="circ lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg></span></button></div></details><details class="row-item" name="steps"><summary><span class="t"><span class="n">02</span><h3>النسيج</h3></span><svg class="arr" viewBox="0 0 76 24" aria-hidden="true"><path d="M0 12h74M63 1l11 11-11 11"/></svg></summary><div class="row-body"><p>من ثماني آلات في يومنا الأول إلى ١٠٠ آلة نشغّلها اليوم، تنسج سجاد الصلاة والسجاد الخفيف والأقمشة الشعبية.</p><button class="media" type="button" data-video="../assets/videos/machines.mp4" data-poster="../assets/images/poster-machines.jpg" aria-label="شاهد: آلاتنا"><img src="../assets/images/poster-machines.jpg" alt="" loading="lazy"><span class="circ lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg></span></button></div></details><details class="row-item" name="steps"><summary><span class="t"><span class="n">03</span><h3>فريقنا</h3></span><svg class="arr" viewBox="0 0 76 24" aria-hidden="true"><path d="M0 12h74M63 1l11 11-11 11"/></svg></summary><div class="row-body"><p>أكثر من ٥٠٠ موظف يعتبرون المصنع بيتهم، منهم ١٠٠ امرأة سعودية يعملن في خطوط الإنتاج.</p><button class="media" type="button" data-video="../assets/videos/employees.mp4" data-poster="../assets/images/poster-employees.jpg" aria-label="شاهد: فريقنا"><img src="../assets/images/poster-employees.jpg" alt="" loading="lazy"><span class="circ lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg></span></button></div></details></div>
   </div>
 </section>
 
 <section class="section" id="story" style="padding-top:0">
   <div class="wrap story">
-    <button class="story-media reveal" type="button" data-video="../assets/videos/key.mp4" data-poster="../assets/images/poster-key.jpg" aria-label="تشغيل: ماذا يمثّل المفتاح؟" data-tall="1">
+    <button class="pic-a reveal" type="button" data-video="../assets/videos/key.mp4" data-poster="../assets/images/poster-key.jpg" aria-label="تشغيل: ماذا يمثّل المفتاح؟" data-tall="1">
       <video autoplay muted loop playsinline poster="../assets/images/poster-key.jpg" aria-hidden="true"><source src="../assets/videos/key.mp4" type="video/mp4"></video>
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <span class="circ lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg></span>
     </button>
     <div class="story-text reveal" style="--d:.1s">
-      <span class="tag">قصتنا</span>
+      <span class="pill">قصتنا</span>
       <h2>ماذا يمثّل <em>المفتاح</em>؟</h2>
-      <p class="muted">لطالما قال والدنا:</p>
-      <p class="quote">الصلاة مفتاح الجنة</p>
-      <p class="muted">من هنا بدأت مسيرتنا… وأصبح المفتاح شعارنا.</p>
-      <p class="rugs">سجادة الصلاة</p>
-      <button class="play-label" type="button" data-video="../assets/videos/key.mp4" data-poster="../assets/images/poster-key.jpg" aria-label="شاهد فيلم المفتاح" data-tall="1"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>شاهد فيلم المفتاح</button>
+      <p>لطالما قال والدنا: <strong>الصلاة مفتاح الجنة.</strong> من هنا بدأت مسيرتنا، وأصبح المفتاح شعارنا.</p>
+      <p>بدأ كل شيء بسجادة الصلاة عام ١٩٨٣ (١٤٠٦هـ)، وما زال هذا الإيمان منسوجاً في كل ما نصنعه اليوم.</p>
+      <button class="link" type="button" data-video="../assets/videos/key.mp4" data-poster="../assets/images/poster-key.jpg" data-tall="1">شاهد فيلم المفتاح<span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true" class="ar-flip"><path d="M7 17L17 7M8 7h9v9"/></svg></span></button>
     </div>
+    <div class="pic-b reveal" style="--d:.15s"><img src="../assets/images/df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg" alt="" loading="lazy"></div>
   </div>
 </section>
 
 <section>
-  <div class="wrap"><div class="numbers"><div class="num reveal" style="--d:0.00s"><b>١٩٨٣</b><span>التأسيس · ١٤٠٦هـ</span></div><div class="num reveal" style="--d:0.08s"><b data-count="100" data-suffix="">١٠٠</b><span>آلة تصنيع</span></div><div class="num reveal" style="--d:0.16s"><b data-count="500" data-suffix="+">٥٠٠+</b><span>موظف</span></div><div class="num reveal" style="--d:0.24s"><b data-count="43" data-suffix="+" data-since="1983">٤٣+</b><span>سنة من الخبرة</span></div></div></div>
+  <div class="wrap"><div class="numbers"><div class="num reveal" style="--d:0.00s"><b>١٩٨٣</b><span>التأسيس · ١٤٠٦هـ</span></div><div class="num reveal" style="--d:0.08s"><b data-count="100">١٠٠</b><span>آلة تصنيع</span></div><div class="num reveal" style="--d:0.16s"><b data-count="500" data-suffix="+">٥٠٠+</b><span>موظف</span></div><div class="num reveal" style="--d:0.24s"><b data-count="43" data-suffix="+" data-since="1983">٤٣+</b><span>سنة من الخبرة</span></div></div></div>
 </section>
 
-<section class="section" id="factory">
+<section class="section" id="products">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="tag">داخل المصنع</span>
-      <h2>من ٨ آلات إلى <em>١٠٠</em></h2>
-      <p class="lead">بدأنا عام ١٩٨٣ بثماني آلات تصنيع. واليوم نغزل وننسج ونشطّب تحت سقف واحد في الرياض. اضغط للمشاهدة.</p>
+    <div class="prod-head reveal">
+      <div><span class="pill">منتجاتنا</span><h2>ألوان <em>تلمسها</em></h2></div>
+      <p class="lead">سجاد الصلاة، السجاد الخفيف، الأقمشة الشعبية وخيوط بولي بروبلين. اضغط على المنتج لعرضه.</p>
     </div>
-    <div class="films">
-      <button class="film reveal" style="--d:0.00s" type="button" data-video="../assets/videos/machines.mp4" data-poster="../assets/images/poster-machines.jpg" aria-label="تشغيل: آلاتنا"><img src="../assets/images/poster-machines.jpg" alt="" loading="lazy"><span class="cap"><span><h3>آلاتنا</h3><small>من ٨ إلى ١٠٠ آلة</small></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></span></button>
-      <button class="film reveal" style="--d:0.08s" type="button" data-video="../assets/videos/employees.mp4" data-poster="../assets/images/poster-employees.jpg" aria-label="تشغيل: فريقنا"><img src="../assets/images/poster-employees.jpg" alt="" loading="lazy"><span class="cap"><span><h3>فريقنا</h3><small>أكثر من ٥٠٠ موظف، منهم ١٠٠ امرأة سعودية</small></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></span></button>
-      <button class="film reveal" style="--d:0.16s" type="button" data-video="../assets/videos/df22b5_d9a7fc6f92a448ae9f3e040a54af9975.mp4" data-poster="../assets/images/df22b5_d9a7fc6f92a448ae9f3e040a54af9975f000-4b13fd7e.jpg" aria-label="تشغيل: الغزل"><img src="../assets/images/df22b5_d9a7fc6f92a448ae9f3e040a54af9975f000-4b13fd7e.jpg" alt="" loading="lazy"><span class="cap"><span><h3>الغزل</h3><small>خيوط تُصنع في مصنعنا</small></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></span></button>
-    </div>
+    <div class="products"><button class="product reveal" style="--d:0.00s" type="button" data-gallery="[&quot;../assets/images/162484_94f44dfc968f40a18a8d305930540478mv2-1458a45f.jpg&quot;]" data-title="سجاد الصلاة"><span class="ph"><img src="../assets/images/162484_94f44dfc968f40a18a8d305930540478mv2-1458a45f.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>سجاد الصلاة</h3><small>من هنا بدأت قصتنا</small></span><span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span></button><button class="product reveal" style="--d:0.08s" type="button" data-gallery="[&quot;../assets/images/162484_7d0dfb7a624e42e8a11115da55d88875mv2-92143631.jpg&quot;]" data-title="السجاد الخفيف"><span class="ph"><img src="../assets/images/162484_7d0dfb7a624e42e8a11115da55d88875mv2-92143631.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>السجاد الخفيف</h3><small>ناعم وخفيف وملوّن</small></span><span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span></button><button class="product reveal" style="--d:0.16s" type="button" data-gallery="[&quot;../assets/images/162484_367ea6af2ef248eaba73cd6c9f8c714cmv2_d_3856_4928_s_4_2-0bffcd19.jpg&quot;]" data-title="الأقمشة الشعبية"><span class="ph"><img src="../assets/images/162484_367ea6af2ef248eaba73cd6c9f8c714cmv2_d_3856_4928_s_4_2-0bffcd19.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>الأقمشة الشعبية</h3><small>أقمشة لكل غرفة</small></span><span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span></button><button class="product reveal" style="--d:0.24s" type="button" data-gallery="[&quot;../assets/images/162484_584aeb5eb97d4e78964a44d51fcf3e0dmv2-e704282f.jpg&quot;]" data-title="خيوط بولي بروبلين"><span class="ph"><img src="../assets/images/162484_584aeb5eb97d4e78964a44d51fcf3e0dmv2-e704282f.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>خيوط بولي بروبلين</h3><small>نغزلها في مصنعنا</small></span><span class="circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span></button></div>
   </div>
 </section>
 
-<section class="section" id="products" style="padding-top:0">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="tag">منتجاتنا</span>
-      <h2>ألوان <em>تلمسها</em></h2>
-      <p class="lead">سجاد الصلاة، السجاد الخفيف، الأقمشة الشعبية وخيوط بولي بروبلين. اضغط على المنتج لعرضه.</p>
-    </div>
-    <div class="products">
-      <button class="product reveal" style="--d:0.00s" type="button" data-gallery="[&quot;../assets/images/162484_94f44dfc968f40a18a8d305930540478mv2-1458a45f.jpg&quot;]" data-title="سجاد الصلاة"><span class="ph"><img src="../assets/images/162484_94f44dfc968f40a18a8d305930540478mv2-1458a45f.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>سجاد الصلاة</h3><small>من هنا بدأت قصتنا</small></span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="product reveal" style="--d:0.08s" type="button" data-gallery="[&quot;../assets/images/162484_7d0dfb7a624e42e8a11115da55d88875mv2-92143631.jpg&quot;]" data-title="السجاد الخفيف"><span class="ph"><img src="../assets/images/162484_7d0dfb7a624e42e8a11115da55d88875mv2-92143631.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>السجاد الخفيف</h3><small>ناعم وخفيف وملوّن</small></span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="product reveal" style="--d:0.16s" type="button" data-gallery="[&quot;../assets/images/162484_367ea6af2ef248eaba73cd6c9f8c714cmv2_d_3856_4928_s_4_2-0bffcd19.jpg&quot;]" data-title="الأقمشة الشعبية"><span class="ph"><img src="../assets/images/162484_367ea6af2ef248eaba73cd6c9f8c714cmv2_d_3856_4928_s_4_2-0bffcd19.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>الأقمشة الشعبية</h3><small>أقمشة لكل غرفة</small></span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="product reveal" style="--d:0.24s" type="button" data-gallery="[&quot;../assets/images/162484_584aeb5eb97d4e78964a44d51fcf3e0dmv2-e704282f.jpg&quot;]" data-title="خيوط بولي بروبلين"><span class="ph"><img src="../assets/images/162484_584aeb5eb97d4e78964a44d51fcf3e0dmv2-e704282f.jpg" alt="" loading="lazy"></span><span class="meta"><span><h3>خيوط بولي بروبلين</h3><small>نغزلها في مصنعنا</small></span><span class="plus" aria-hidden="true">+</span></span></button>
-    </div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>سجاد الصلاة</span><i>✦</i><span class=o>السجاد الخفيف</span><i>✦</i><span>الأقمشة الشعبية</span><i>✦</i><span class=o>خيوط بولي بروبلين</span><i>✦</i><span>سجاد الصلاة</span><i>✦</i><span class=o>السجاد الخفيف</span><i>✦</i><span>الأقمشة الشعبية</span><i>✦</i><span class=o>خيوط بولي بروبلين</span><i>✦</i></div></div>
+
+<section class="section quote-sec">
+  <div class="wrap reveal">
+    <span class="pill">إيماننا منذ البداية</span>
+    <blockquote><p>الصلاة مفتاح الجنة</p><cite>كما كان يقول والدنا دائماً</cite></blockquote>
   </div>
 </section>
 
@@ -130,9 +120,10 @@
   <video autoplay muted loop playsinline poster="../assets/images/df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg" aria-hidden="true"><source src="../assets/videos/df22b5_dc841ec9247445a78a75d23c09153128.mp4" type="video/mp4"></video>
   <div class="reveal">
     <span class="over">أكثر من</span>
-    <h2><span class="big"><span data-count="43" data-since="1983">٤٣</span></span>سنة من الحصاد والخبرة</h2>
+    <span class="big"><span data-count="43" data-since="1983">٤٣</span></span>
+    <h2>سنة من الحصاد والخبرة</h2>
     <p>نحن نفهم ما تحتاجه.</p>
-    <button class="btn ghost" type="button" data-video="../assets/videos/df22b5_dc841ec9247445a78a75d23c09153128.mp4" data-poster="../assets/images/df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg" aria-label="شاهد أرض المصنع">شاهد أرض المصنع</button>
+    <button class="btn ghost" type="button" data-video="../assets/videos/df22b5_dc841ec9247445a78a75d23c09153128.mp4" data-poster="../assets/images/df22b5_dc841ec9247445a78a75d23c09153128f000-eefac856.jpg">شاهد أرض المصنع</button>
   </div>
 </section>
 
@@ -140,19 +131,15 @@
   <div class="wrap">
     <div class="contact">
       <div class="reveal">
-        <span class="tag">تواصل معنا</span>
+        <span class="pill">تواصل معنا</span>
         <h2>لننسج شيئاً <em>معاً</em></h2>
-        <p class="lead">للطلبات بالجملة أو التصاميم الخاصة أو زيارة المصنع — لأي استفسار، يسعدنا مساعدتك.</p>
+        <p class="lead">للطلبات بالجملة أو التصاميم الخاصة أو زيارة المصنع. لأي استفسار، يسعدنا مساعدتك.</p>
         <ul class="info">
           <li><span class="k">العنوان</span><address>مخرج ١٥، طريق الخرج الجديد<br>المدينة الصناعية الثانية، الرياض، المملكة العربية السعودية</address></li>
           <li><span class="k">البريد</span><a href="mailto:info@rvf.sa">info@rvf.sa</a></li>
           <li><span class="k">الهاتف</span><a href="tel:+966112919191" dir="ltr">+966 11 291 9191</a></li>
           <li><span class="k">ساعات العمل</span><span>من السبت إلى الخميس، ٦ صباحاً – ٦ مساءً</span></li>
         </ul>
-        <div class="social">
-          <a href="https://twitter.com/rvfksa" aria-label="حساب المصنع على إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a>
-          <a href="https://www.instagram.com/rvfksa/" aria-label="حساب المصنع على إنستغرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></a>
-        </div>
       </div>
       <form class="form reveal" style="--d:.1s" action="https://formsubmit.co/info@rvf.sa" method="POST">
         <h3>الاستفسارات / الملاحظات</h3>
@@ -170,7 +157,7 @@
           <label>الموضوع<input name="subject"></label>
         </div>
         <label>الرسالة<textarea name="message" rows="4" required></textarea></label>
-        <button class="btn" type="submit">إرسال الاستفسار <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn" type="submit">إرسال الاستفسار</button>
       </form>
     </div>
     <div class="map reveal"><iframe title="مصنع الرياض المخملي" loading="lazy" src="https://maps.google.com/maps?q=Riyadh%20Velvet%20Factory%2C%20Second%20Industrial%20City%2C%20Riyadh&output=embed"></iframe></div>
@@ -179,14 +166,19 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot">
-      <img src="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png" alt="مصنع الرياض المخملي" width="120" height="50" loading="lazy">
-      <ul>
-        <li><a href="#story">قصتنا</a></li><li><a href="#factory">المصنع</a></li><li><a href="#products">منتجاتنا</a></li><li><a href="#contact">اتصل بنا</a></li>
-        <li><a href="mailto:info@rvf.sa?subject=Careers">التوظيف</a></li>
-        <li><a href="../privacy-policy/">سياسة الخصوصية</a></li>
-        <li><a href="../terms-of-service/">سياسة الاستخدام</a></li>
-      </ul>
+    <div class="foot-top">
+      <img src="../assets/images/df22b5_0e138656352b41de8df64f8e6e3fad81mv2-b0cf0ebf.png" alt="مصنع الرياض المخملي" width="154" height="64" loading="lazy">
+      <p class="tagline">ألوانٌ تُنسج بإيمان. صُنعت في الرياض منذ ١٩٨٣.</p>
+      <div class="social">
+        <a class="circ" href="https://twitter.com/rvfksa" aria-label="حساب المصنع على إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a>
+        <a class="circ" href="https://www.instagram.com/rvfksa/" aria-label="حساب المصنع على إنستغرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h4>زورونا</h4><address class="muted">مخرج ١٥، طريق الخرج الجديد<br>المدينة الصناعية الثانية، الرياض، المملكة العربية السعودية</address></div>
+      <div><h4>تحدث إلينا</h4><ul><li><a href="mailto:info@rvf.sa">info@rvf.sa</a></li><li><a href="tel:+966112919191" dir="ltr">+966 11 291 9191</a></li><li>من السبت إلى الخميس، ٦ صباحاً – ٦ مساءً</li></ul></div>
+      <div><h4>استكشف</h4><ul><li><a href="#story">قصتنا</a></li><li><a href="#factory">المصنع</a></li><li><a href="#products">منتجاتنا</a></li><li><a href="#contact">اتصل بنا</a></li></ul></div>
+      <div><h4>الشركة</h4><ul><li><a href="mailto:info@rvf.sa?subject=Careers">التوظيف</a></li><li><a href="../privacy-policy/">سياسة الخصوصية</a></li><li><a href="../terms-of-service/">سياسة الاستخدام</a></li><li><a href="../" lang="en">English</a></li></ul></div>
     </div>
     <div class="copy"><p>© 2018–<span class="yr">2026</span> مصنع الرياض المخملي. جميع الحقوق محفوظة.</p><p>صُنع في الرياض، المملكة العربية السعودية</p></div>
   </div>

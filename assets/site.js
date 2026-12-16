@@ -105,6 +105,11 @@
     });
   });
 
+
+  // accordion rows: keep one open at a time (fallback for browsers without <details name>)
+  var rows=document.querySelectorAll('details.row-item');
+  rows.forEach(function(d){d.addEventListener('toggle',function(){if(d.open) rows.forEach(function(o){if(o!==d) o.open=false;});});});
+
   // contact form "thank you" message after redirect
   if(location.search.indexOf('sent=1')>-1){var s=document.querySelector('.sent'); if(s) s.hidden=false;}
 })();
