@@ -26,12 +26,7 @@ SPIN_V = V + "df22b5_d9a7fc6f92a448ae9f3e040a54af9975.mp4"
 MACH_P, MACH_V = LOOMS_P, V + "machines.mp4"
 EMP_P, EMP_V = I + "poster-employees.jpg", V + "employees.mp4"
 KEY_P, KEY_V = I + "poster-key.jpg", V + "key.mp4"
-PRODUCT_IMG = {
-    "prayer-rugs": I + "162484_94f44dfc968f40a18a8d305930540478mv2-1458a45f.jpg",
-    "light-carpet": I + "162484_7d0dfb7a624e42e8a11115da55d88875mv2-92143631.jpg",
-    "upholsteries": I + "162484_367ea6af2ef248eaba73cd6c9f8c714cmv2_d_3856_4928_s_4_2-0bffcd19.jpg",
-    "polypropylene-threads": I + "162484_584aeb5eb97d4e78964a44d51fcf3e0dmv2-e704282f.jpg",
-}
+PRODUCT_IMG = {s: I + f"product-{s}.webp" for s in ("prayer-rugs", "light-carpet", "upholsteries", "polypropylene-threads")}
 SLUGS = list(PRODUCT_IMG)
 
 # ---------- icons ----------
